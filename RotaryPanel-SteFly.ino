@@ -49,6 +49,13 @@ const char* FileName  = (strrchr(__FILE__, '/') ?                     \
 // Written to a blank EEPROM on the first start.
 const char DefaultSerialNumber[] = "SF-SRP:00001";  // SteFly Rotary Panel
 
+// Factory values of the user settings (see RemoteSettings.h), changeable from
+// OpenSoar: double click window 350 ms and long press 900 ms like the stick;
+// in mouse mode one encoder count moves the cursor by a quarter of the
+// layout's distance (MouseStep 1 = 1 pixel with the shipped layouts), and
+// turning fast multiplies that by up to 4 (MouseAccel).
+const RemoteSettings default_settings = { 350, 900, 1, 4 };
+
 // The direction rows of the shared layouts, named after the encoder that
 // drives them. Turning an encoder so that its count rises selects the first
 // row of the pair, which matches the directions of the former rotary sketch:
@@ -100,16 +107,14 @@ const uint8_t NUM_LAYOUTS = sizeof(all_layouts) / sizeof(all_layouts[0]);
 // position by 2, which is kept here so that the panel feels the same.
 const long encoder_counts_per_step = 2;
 // Mouse mode works on single encoder counts instead of steps, so that the
-// cursor can be placed precisely. A layout's mouse distance (LongClick/
-// DblClick of a direction row, 4 pixels in the shipped layouts) is made for
-// one joystick repeat of the stick; one encoder count moves the cursor by a
-// quarter of it while the knob is turned slowly, i.e. 1 pixel. Turning
-// faster multiplies the distance, so that the cursor still crosses the
-// screen in reasonable time:
+// cursor can be placed precisely. The distance of one count is set by the
+// MouseStep setting, in quarters of the layout's mouse distance (LongClick/
+// DblClick of a direction row). Turning faster multiplies it, so that the
+// cursor still crosses the screen in reasonable time; MouseAccel is the
+// highest multiplier:
 //   time since the previous count of this encoder >= slow  -> x1
-//                                                  >= fast -> x2
-//                                                  <  fast -> x4
-const int encoder_mouse_divisor = 4;
+//                                                  >= fast -> x MouseAccel/2
+//                                                  <  fast -> x MouseAccel
 const unsigned long encoder_mouse_slow_ms = 30;
 const unsigned long encoder_mouse_fast_ms = 10;
 // Upper limit of keyboard steps handled in one loop pass. Fast turning is not lost,
@@ -169,20 +174,6 @@ void encoderKeyStep(uint8_t row) {
 }
 
 // ----------------------------------------------------------------------------
-// Mouse distance of 'counts' encoder counts along one axis of a row, with
-// 'factor' as the speed multiplier. A non-zero layout distance never ends up
-// as no movement at all, even for very small values.
-int encoderMouseDistance(uint8_t layout_value, long counts, int factor) {
-  int per_count = (int8_t)layout_value;
-  if (per_count == 0)
-    return 0;
-  long d = (long)per_count * counts * factor / encoder_mouse_divisor;
-  if (d == 0)
-    d = (per_count > 0) ? 1 : -1;
-  return constrain(d, -127, 127);
-}
-
-// ----------------------------------------------------------------------------
 // Turns all pending counts of encoder c into one mouse move. The direction
 // row is selected by the sign of the counts, the distance per count by the
 // layout and by how fast the knob is turned.
@@ -192,10 +183,11 @@ void encoderMouseMove(uint8_t c, long counts) {
   long n = counts > 0 ? counts : -counts;
   unsigned long dt = time_now - encoder_mouse_time[c];
   encoder_mouse_time[c] = time_now;
+  int accel = settings.mouse_accel;
   int factor = (dt >= encoder_mouse_slow_ms) ? 1 :
-               (dt >= encoder_mouse_fast_ms) ? 2 : 4;
-  Mouse.move(encoderMouseDistance(btn_design[row].JoyX.key, n, factor),
-             encoderMouseDistance(btn_design[row].JoyY.key, n, factor));
+               (dt >= encoder_mouse_fast_ms) ? max(1, accel / 2) : accel;
+  Mouse.move(remoteMouseDistance(btn_design[row].JoyX.key, n, factor),
+             remoteMouseDistance(btn_design[row].JoyY.key, n, factor));
 }
 
 // ----------------------------------------------------------------------------
