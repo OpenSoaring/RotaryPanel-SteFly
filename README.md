@@ -36,7 +36,9 @@ In mouse mode the encoders move the cursor vertically (left) and horizontally
 distance (1 pixel with the shipped layouts) while the knob is turned slowly,
 and by two or four times that when it is turned faster. Both values, the
 double click window and the long press time can be changed from OpenSoar's
-device manage dialog (settings MouseStep, MouseAccel, DblClick, LongPress). All rows can be changed with the layout commands of the core, e.g.
+device manage dialog (settings MouseStep, MouseAccel, DblClick, LongPress).
+
+All rows can be changed with the layout commands of the core, e.g.
 `$PSRCS,S,Layout,N` or `$PSRCK,S,Key,btn,slot,ext,key`; for the encoder rows
 5..8, slot 0 is the key of one encoder step and slots 1 and 2 hold the X and
 Y distance of a mouse step. Turns of a knob are ignored while it is pressed.
@@ -46,4 +48,9 @@ Y distance of a mouse step. Turns of a knob are ignored while it is pressed.
 Libraries: SteFlyRemoteCore (installed as an Arduino library, e.g. as a
 directory junction `Documents\Arduino\libraries\SteFlyRemoteCore`), Encoder
 (PJRC, 1.4.4), Keyboard, Mouse, Bounce2, r89m Buttons and r89m PushButton.
-Board: Arduino Leonardo.
+
+Board: "SteFly Rotary Panel" (USB 1209:8502, product "Rotary Panel"), defined
+in `boards.local.txt` of the Remote Stick repository together with the stick's
+board and installed into the AVR core with its `tools\install-boards-local.ps1`.
+OpenSoar recognises the panel by this USB id. A build for the plain Arduino
+Leonardo works as well, but then the panel reports the Leonardo's id.
