@@ -1,352 +1,241 @@
 /* ----------------------------------------------------------------------------
 Rotary panel for OpenSoar/XCSoar, emulates a keyboard and mouse
-hardware is just 3 pushbuttons connected between pins of an Arduino Leonardo
-and GND and a joy stick button for arrow keys or mouse action and Enter
+hardware is 3 pushbuttons and 2 rotary encoders with push buttons, connected
+between pins of an Arduino Leonardo and GND
 
-Button layout Stefly Rotary Panel (3 button type with 2 rotary encoder) as shown on 
+Button layout Stefly Rotary Panel (3 button type with 2 rotary encoder) as shown on
 https://www.stefly.aero/product-category/stick_input_unit/rotary_modules (left hand side)
 
 the code is started wit the OpenVario script 'Stick_Remote_Control_20170429.ino'
 available at http://ftp.openvario.org/Stick_Remote_Control_20170429.ino (see:
 https://www.openvario.org/doku.php?id=projects:remote_00:top)
 
-... and is very similar to the StickRemoteControl-SteFly.ino
+The panel is the same device as the SteFly Remote Stick, only with two rotary
+encoders instead of the joystick. Everything that is not specific to the
+encoders - serial protocol, layout framework and EEPROM, watchdog, reset log,
+USB recovery, Click/LongClick/DblClick handling - comes from the
+SteFlyRemoteCore library, which the Remote Stick uses as well, so both devices
+behave the same. The layouts in layouts/ belong to the panel; only the basic
+layout comes from the library.
 
 the sketch uses libraries from
+* SteFlyRemoteCore (shared core of the SteFly remote devices)
 * https://github.com/thomasfredericks/Bounce2  - part of PushButton
 * https://github.com/r89m/Button               - part of PushButton
-* https://github.com/r89m/PushButton 
-// The rotary encoder library: 
+* https://github.com/r89m/PushButton
+// The rotary encoder library:
 * http://www.pjrc.com/teensy/td_libs_Encoder.html
 -----------------------------------------------------------------------------*/
-// possible version types: VERSION_OLD (= v1.0), VERSION_NEW (= v2.0) or VERSION_EXT (= v2.1)
-#define VERSION_OLD 0  // equivalent to the previous version 'Stick_Remote_Control_br'
-                       // the differce is the use of Arduino IDE 2, and other libraries
-                       // and a complete different code flow, so I expect a better 
-                       // debounce behavior of the keys here
-                       // Version: v1.0
-#define VERSION_NEW 1  // previous version with added watchdog only and 
-                       // (WatchDog-)Reset at long pressed Enter button (joy
-                       // stick button) and with diagonal movement of the mouse
-                       // and the activation of the serial interface
-                       // Version: v2.0
-#define VERSION_EXT 2  // extended version with WatchDog and additional key 'Q' (= quit)
-                       // on long pressed X button (> 1sec,  < 4sec), 'X' (= shutdown) on very
-                       // long pressed X button (> 4sec), 'E' (= btn_design) on long pressed.
-                       // (> 1sec) Fn button
-                       // Mouse moves at an increased speed after ~0.8 sec
-                       // Version: v2.1
-#define VERSION_EXT2 3  // extended version with shift key 
-                       // Version: v3.0
-// -----------------------------------------------------------
-#define VERSION_TYPE    VERSION_NEW  // OLD, NEW or EXT
-// -----------------------------------------------------------
+
 #include <Mouse.h>
 #include <Keyboard.h>
 #include <PushButton.h>
+#include <EEPROM.h>
 #include <Encoder.h>
+// Only the layout rows 0..btnEnter are push buttons here. The rows of the
+// joystick directions are driven by the rotary encoders instead.
+#define REMOTE_PUSHBUTTON_COUNT (btnEnter + 1)
+#include <SteFlyRemoteCore.h>
 
-#if VERSION_TYPE >= VERSION_NEW
-# include "avr/wdt.h"
-# define WITH_WATCHDOG
-# define WITH_SERIAL
-#endif
+const char* Device  = "Rotary Panel (SteFly)";
+const char* Date    = __DATE__;
+const char* Version = "v3.0";
 
-#if VERSION_TYPE >= VERSION_EXT
-# define MOUSE_ACCELERATOR
-#endif
-
-const char* Device  = "Stick Remote Control (SteFly)";
-const char* Date    = __DATE__;  // = Compile Date: "2025-01-24";
-#if VERSION_TYPE  == VERSION_OLD
-  const char* Version = "v1.0";
-#elif VERSION_TYPE  == VERSION_NEW
-  const char* Version = "v2.0";
-#elif VERSION_TYPE  == VERSION_EXT
-  const char* Version = "v2.1";
-#else  // VERSION_TYPE : VERSION_EXT2
-  const char* Version = "v3.0";
-#endif
-
-// check Linux delimiter and/or Window delimiter: 
+// check Linux delimiter and/or Window delimiter:
 const char* FileName  = (strrchr(__FILE__, '/') ?                     \
             strrchr(__FILE__, '/') + 1 : (strrchr(__FILE__, '\\') ?   \
             strrchr(__FILE__, '\\') + 1 : __FILE__));
 
-// define timing for buttons etc.
-const int button_hold_threshold = 900;
-const int button_long_hold      = 5000;  // = 5 seconds
-const int MouseDistance = 10;     // mouse one step (-> mouse speed and accurancy)
+// Written to a blank EEPROM on the first start.
+const char DefaultSerialNumber[] = "SF-SRP:00001";  // SteFly Rotary Panel
 
-// Create instances of PushButtons on digital pins
+// The direction rows of the shared layouts, named after the encoder that
+// drives them. Turning an encoder so that its count rises selects the first
+// row of the pair, which matches the directions of the former rotary sketch:
+// left encoder up/down, right encoder left/right.
 enum {
-       btnLeft, btnRight,
-       btnFn, btnMenu, btnX, 
-       btnSize
-};
-// --------------------------------------------------------------------------------------
-int accel = 2;
-// This is an acceleration factor. Use between 1 and 8 to suit how quickly the volume goes up or down.
-
-Encoder myEnc[2] = { {3, 2}, {1, 0}};
-// These are the pins to which the rotary encoder 1 and 2 is connected.
-// Pins 0-3 are the interrupt pins on a Leonardo/Uno, which give best performance with a rotary encoder.
-// Use other pins if you wish, but performance may suffer.
-long Position[2]  = { -999, -999 };
-
-// --------------------------------------------------------------------------------------
-
-// define variables
-boolean mouse_active = false;
-int first_pressed = 0;
-int joy_active = 0;
-int key_bounce = 0;
-int joy_counter[]         = {0,0,0,0,0};
-int repeat_mode[]         = {0,0,0,0,0};
-unsigned long btn_timer[] = {0,0,0,0,0};
-int x_repeat = 0;
-
-unsigned long timeNow = 0;
-#ifdef  WITH_WATCHDOG
-unsigned long timeWDT = 0;
-#endif
-enum {LEFT, RIGHT};
-enum {PIN, KEY_PRESSED, KEY_LONG, KEY_VERYLONG, KEY_SHIFT};
-
-/* -----------------------------------------------------------------
- define press (short press) and hold (long press) functions for each button
- settings in XCSoar default.xci are
- F1 QuickMenu
- F2 Analysis
- F3 Checklist
- F4 FlarmTraffic
- F5 GotoLookup (Select Waypoint)
- F6 Setup Alternates
- F7 Setup Task
- F8 Setup Basic (wingload,bugs, QNH)
- F9
-    Status all
-    Calculator (tasks)
-
- settings in openvario.xci
- V for vario mode
- S for speed to fly mode
- M for vario menu (audio)
- Q for quit
- X for shutdown
- E for btn_design (Pilot Event or something else)
-------------------------------------------------------------------*/
-const int btn_design[btnSize][5] = {
-   // Pin,short pressed    >= 1 Second  very long
-//  PIN, PRESSED,      LONG,    VERYLONG, SHIFT     // KEY_ field
-    { 9, KEY_RETURN,      0,           0,   0  },   // btnLeft: joystick button
-    { 8, KEY_RETURN,      0,           0,   0  },   // btnRight - not connected here
-#if VERSION_TYPE  >=  VERSION_EXT
-    {14, 0,               'e',         0,   'E'},   // btnFn: mouse switch (and 'P')
-    {16, KEY_F1,          'm',         0,   'M'},   // btnMenu: QuickMenu and AudioMenue
-    {15, KEY_ESC,         'q',         'X', 'Q'},   // btnX: ESC and 'Q'uit, or Shutdown
-#elif VERSION_TYPE  <=  VERSION_NEW
-    {14, 'M',             0,           0,   0  },   // btnFn: Audio/Vario Menu
-    {16, KEY_F1,          0,           0,   0  },   // btnMenu: QuickMenu and AudioMenue
-    {15, KEY_ESC,         0,           0,   0  }    // btnX: ESC and 'Q'uit, or Shutdown
-#else
-    {14, 0,               0,           0,   0  },   // btnFn: mouse switch (and 'P')
-    {16, KEY_F1,          'M',         0,   0  },   // btnMenu: QuickMenu and AudioMenue
-    {15, KEY_ESC,         0,           0,   0  }    // btnX: ESC and 'Q'uit, or Shutdown
-#endif
+       encLeftUp    = joyUp,    encLeftDown   = joyDown,
+       encRightLeft = joyLeft,  encRightRight = joyRight
 };
 
-char STF_key = 'V'; 
-
-const uint8_t pullup = ENABLE_INTERNAL_PULLUP;
-PushButton button[btnSize] = {
-    {btn_design[btnLeft] [PIN], pullup}, // joystick button
-    {btn_design[btnRight][PIN], pullup}, // PTT -> not connected
-    {btn_design[btnFn]   [PIN], pullup}, // mouse switch (and 'P')
-    {btn_design[btnMenu] [PIN], pullup}, // QuickMenu and AudioMenue
-    {btn_design[btnX]    [PIN], pullup}  // ESC and 'Q'uit
+// Factory wiring of the panel, see RemoteEEprom.h (pin config block).
+// The push buttons of the encoders take the rows of STF and Enter, so that
+// the left knob is Enter (long press resets the panel, mouse click in mouse
+// mode) and the right knob toggles STF/Vario like the STF button of the stick.
+// For an encoder, its A pin is stored in the first and its B pin in the second
+// direction row. All four encoder pins are interrupt pins on the Leonardo,
+// which the Encoder library needs for reliable counting.
+// Order: btnFn, btnMenu, btnX, btnSTF, btnEnter, joyUp, joyDown, joyLeft,
+//        joyRight, btnPTT (0xFF = not connected)
+const PROGMEM uint8_t default_pin_config[btnSize] = {
+    14, 16, 15, 8, 9, 3, 2, 1, 0, 0xFF
 };
 
-#ifdef  WITH_WATCHDOG
-void watchdogInit() {                                         
-        timeWDT = timeNow = millis();
-        wdt_reset();
-        WDTCSR |= (1 << WDCE) | (1 << WDE);  // set relevant bits to enter watchdog timer configuration mode
-        WDTCSR = (1<< WDE) | WDTO_2S;        // turn on WatchDog timer
-}
-void wdtReset() {
-    timeNow = millis();
-    if (timeNow - timeWDT >= 450) {  // 2 in 1 second
-        timeWDT = timeNow;
-        wdt_reset();
-    }
-}
-#endif  // WITH_WATCHDOG
+// --- Layouts of the panel --------------------------------------------------
+// The basic layout comes from the library and is the same on all SteFly
+// devices. The others belong to the panel: they started as copies of the
+// Remote Stick layouts of the same name and may be tuned independently, e.g.
+// when the panel is used next to a stick that already covers some functions.
+// The index is what $PSRCS,S,Layout,N selects and what the EEPROM stores, so
+// layout_basic stays first and new layouts are appended.
+#include "layouts/advanced-layout.h"
+#include "layouts/android-layout.h"
+#include "layouts/android2-layout.h"
+#include "layouts/starterkey-layout.h"
+#include "layouts/starterkey2-layout.h"
+#include "layouts/test-layout.h"
 
+const PROGMEM void* const all_layouts[] = {
+    layout_basic,      // from SteFlyRemoteCore, same on all devices
+    layout_advanced,   // w/ some dbl clicks and slow click behavior
+    layout_android,    // w/o dbl click
+    layout_android2,   // w/ dbl click
+    layout_starterkey, // w/o dbl click
+    layout_starterkey2,// w/ dbl click
+    layout_test,       // test layout
+};
+const uint8_t NUM_LAYOUTS = sizeof(all_layouts) / sizeof(all_layouts[0]);
+
+// Encoder counts per step. The former rotary sketch divided the encoder
+// position by 2, which is kept here so that the panel feels the same.
+const long encoder_counts_per_step = 2;
+// Mouse mode works on single encoder counts instead of steps, so that the
+// cursor can be placed precisely. A layout's mouse distance (LongClick/
+// DblClick of a direction row, 4 pixels in the shipped layouts) is made for
+// one joystick repeat of the stick; one encoder count moves the cursor by a
+// quarter of it while the knob is turned slowly, i.e. 1 pixel. Turning
+// faster multiplies the distance, so that the cursor still crosses the
+// screen in reasonable time:
+//   time since the previous count of this encoder >= slow  -> x1
+//                                                  >= fast -> x2
+//                                                  <  fast -> x4
+const int encoder_mouse_divisor = 4;
+const unsigned long encoder_mouse_slow_ms = 30;
+const unsigned long encoder_mouse_fast_ms = 10;
+// Upper limit of keyboard steps handled in one loop pass. Fast turning is not lost,
+// the rest is sent in the following passes, but the loop keeps serving the
+// buttons, the watchdog and the serial port in between.
+const uint8_t encoder_max_steps_per_pass = 4;
+
+struct EncoderChannel {
+  uint8_t rowPlus;    // row selected while the count rises (holds pin A)
+  uint8_t rowMinus;   // row selected while the count falls (holds pin B)
+  uint8_t rowPush;    // push button of this encoder
+};
+const EncoderChannel encoder_channel[] = {
+  { encLeftUp,    encLeftDown,   btnEnter },  // left encoder
+  { encRightLeft, encRightRight, btnSTF   },  // right encoder
+};
+const uint8_t encoder_count = sizeof(encoder_channel) / sizeof(encoder_channel[0]);
+
+// The encoders are constructed in remoteDeviceSetup(), after the pin
+// configuration has been read from the EEPROM, in the same way as the push
+// buttons of the core. An encoder whose pins are not configured stays unused.
+alignas(Encoder) static uint8_t encoder_storage[encoder_count * sizeof(Encoder)];
+Encoder* const encoder = reinterpret_cast<Encoder*>(encoder_storage);
+bool encoder_used[encoder_count];
+long encoder_position[encoder_count];   // position already turned into steps
+unsigned long encoder_mouse_time[encoder_count];  // time of the last mouse count
+bool encoder_synced = false;
+
+// ----------------------------------------------------------------------------
 void setup() {
-#ifdef WITH_SERIAL
-  Serial.begin(9600);
-#endif  // WITH_SERIAL
-#ifdef  WITH_WATCHDOG
-  watchdogInit();
-#endif  
-  // btnLeft:
-  button[btnLeft].onRelease(0,button_hold_threshold-1,onEnter);
-  button[btnLeft].onRelease(button_hold_threshold,onReset); // Reset only on left button
-
-  button[btnRight].onRelease(0,button_hold_threshold-1,onEnter);
-  button[btnRight].onRelease(button_hold_threshold,onSTF_switch);  // onReset); // STF/Vario switch
-
-  // btnFn
-#if VERSION_TYPE  >=  VERSION_EXT
-  button[btnFn].onRelease(0,button_hold_threshold-1, onMouseMode);
-  button[btnFn].onHold(button_hold_threshold, onButtonLong);
-#elif VERSION_TYPE <=  VERSION_NEW
-  button[btnFn].onRelease(onButtonReleased);
-#else
-  button[btnFn].onRelease(onMouseMode);
-#endif
-
-  // btnMenu
-  button[btnMenu].onRelease(0,button_hold_threshold-1,onButtonReleased);
-  button[btnMenu].onHold(button_hold_threshold, onButtonLong);
-
-  // btnX with Short, Long and VeryLong press
-#if VERSION_TYPE  >=  VERSION_EXT
-  button[btnX].onHoldRepeat(80, 10, onXRepeat);
-#endif
-  button[btnX].onRelease(onXRelease);
-
-  Keyboard.begin();
-  Mouse.begin();
+  coreSetup();
 }
 
+// ----------------------------------------------------------------------------
 void loop() {
-  for (int i=0;i<btnSize;i++)
-    button[i].update();
-  // ----------------------------------------------------------------------
-  for (int i=0;i<2;i++)
-     EncoderHandler(i);
- 
-#if VERSION_TYPE > VERSION_OLD
-  wdtReset();
-#endif
-#ifdef WITH_SERIAL
-  switch (char c = Serial.read()) {  // one char allowed only
-    case 'v': Serial.println(Version);break;
-    case 'd': Serial.println(Device);break;
-    case 'u': Serial.println(Date);break;
-    case 'f': Serial.println(FileName);break;
-    default: if (isprint(c)) Serial.println(c);
-          break;
-  } 
-#endif  // WITH_SERIAL
+  coreLoop();
 }
-// ----------------------------------------------------------------------
-void EncoderHandler(int index) {
-  long newPosition = myEnc[index].read() / accel;
-  long diff = (newPosition - Position[index]);
-  if (diff != 0) {
 
-    if (mouse_active) {
-        if (index == LEFT)  // Left
-            Mouse.move(0, -diff*MouseDistance);
-        else             // Right
-            Mouse.move(-diff*MouseDistance, 0);
-    } else if (diff > 0) {
-      Keyboard.write(index == LEFT ? KEY_UP_ARROW : KEY_LEFT_ARROW); 
-    } else {
-      Keyboard.write(index == LEFT ? KEY_DOWN_ARROW: KEY_RIGHT_ARROW);  
-    }
-    Position[index] = newPosition;
+// ----------------------------------------------------------------------------
+// Called by coreSetup() after the push buttons are bound to their pins.
+void remoteDeviceSetup() {
+  for (uint8_t c = 0; c < encoder_count; c++) {
+    uint8_t pinA = active_pin_config[encoder_channel[c].rowPlus];
+    uint8_t pinB = active_pin_config[encoder_channel[c].rowMinus];
+    encoder_used[c] = (pinA != 0xFF) && (pinB != 0xFF);
+    if (encoder_used[c])
+      new (&encoder[c]) Encoder(pinA, pinB);
   }
 }
-// ----------------------------------------------------------------------
 
-void onBtnPress(PushButton& btn) {
-  int index = &btn - button;
-  btn_timer[index] = millis();
+// ----------------------------------------------------------------------------
+// One step of an encoder in keyboard mode: the row's key, the same meaning a
+// direction row has on the Remote Stick.
+void encoderKeyStep(uint8_t row) {
+  if (btn_design[row].JoyKey.key)
+    sendKey(btn_design[row].JoyKey);
 }
-void onEnter(PushButton& btn){
-    if (mouse_active) 
-      Mouse.click(MOUSE_LEFT);
-    else {
-      if (btn_design[0][KEY_PRESSED]) {
-        Keyboard.write(btn_design[0][KEY_PRESSED]);
+
+// ----------------------------------------------------------------------------
+// Mouse distance of 'counts' encoder counts along one axis of a row, with
+// 'factor' as the speed multiplier. A non-zero layout distance never ends up
+// as no movement at all, even for very small values.
+int encoderMouseDistance(uint8_t layout_value, long counts, int factor) {
+  int per_count = (int8_t)layout_value;
+  if (per_count == 0)
+    return 0;
+  long d = (long)per_count * counts * factor / encoder_mouse_divisor;
+  if (d == 0)
+    d = (per_count > 0) ? 1 : -1;
+  return constrain(d, -127, 127);
+}
+
+// ----------------------------------------------------------------------------
+// Turns all pending counts of encoder c into one mouse move. The direction
+// row is selected by the sign of the counts, the distance per count by the
+// layout and by how fast the knob is turned.
+void encoderMouseMove(uint8_t c, long counts) {
+  const EncoderChannel &ch = encoder_channel[c];
+  uint8_t row = counts > 0 ? ch.rowPlus : ch.rowMinus;
+  long n = counts > 0 ? counts : -counts;
+  unsigned long dt = time_now - encoder_mouse_time[c];
+  encoder_mouse_time[c] = time_now;
+  int factor = (dt >= encoder_mouse_slow_ms) ? 1 :
+               (dt >= encoder_mouse_fast_ms) ? 2 : 4;
+  Mouse.move(encoderMouseDistance(btn_design[row].JoyX.key, n, factor),
+             encoderMouseDistance(btn_design[row].JoyY.key, n, factor));
+}
+
+// ----------------------------------------------------------------------------
+// Called by coreLoop() in every pass once the start delay has elapsed.
+void remoteDeviceUpdate() {
+  for (uint8_t c = 0; c < encoder_count; c++) {
+    if (!encoder_used[c])
+      continue;
+    const EncoderChannel &ch = encoder_channel[c];
+    long position = encoder[c].read();
+    // Turns made during the start delay are dropped instead of being sent
+    // as a burst of keys once the panel becomes active.
+    // While the knob is pressed, its turns are dropped as well: pressing a
+    // knob easily moves it by a count or two, which must not end up as an
+    // arrow key next to the Enter or STF action - the same reason why the
+    // stick ignores the joystick directions while Enter is pressed.
+    if (!encoder_synced || button[ch.rowPush].isPressed()) {
+      encoder_position[c] = position;
+      continue;
+    }
+    if (mouse_active) {
+      long diff = position - encoder_position[c];
+      if (diff != 0) {
+        encoder_position[c] = position;
+        encoderMouseMove(c, diff);
+      }
+      continue;
+    }
+    for (uint8_t steps = 0; steps < encoder_max_steps_per_pass; steps++) {
+      long diff = position - encoder_position[c];
+      if (diff >= encoder_counts_per_step) {
+        encoder_position[c] += encoder_counts_per_step;
+        encoderKeyStep(ch.rowPlus);
+      } else if (diff <= -encoder_counts_per_step) {
+        encoder_position[c] -= encoder_counts_per_step;
+        encoderKeyStep(ch.rowMinus);
+      } else {
+        break;
       }
     }
-}
-
-void onMouseMode(PushButton& btn){
-    mouse_active = !mouse_active;
-}
-void onButtonReleased(PushButton& btn){
-  int index = &btn - button;
-
-  if (btn_design[index][KEY_PRESSED]) {
-    Keyboard.write(btn_design[index][KEY_PRESSED]);
   }
-}
-
-void onReset(PushButton& btn){
-  if (btn_design[0][KEY_LONG]) {
-    Keyboard.write(btn_design[0][KEY_LONG]);
-  }
-  exit(1);
-} 
-
-void onBtnHeldTopLeft(PushButton& btn){
-  int index = &btn - button;
-  Keyboard.write(btn_design[index][KEY_LONG]);
-}
-
-void onButtonLong(PushButton& btn){
-  int index = &btn - button;
-  if (btn_design[index][KEY_LONG]) {
-    Keyboard.write(btn_design[index][KEY_LONG]);
-  }
-}
- 
-void onButtonVeryLong(PushButton& btn){
-  int index = &btn - button;
-  if (btn_design[index][KEY_VERYLONG]) {
-    Keyboard.write(btn_design[index][KEY_VERYLONG]);
-  } else if (btn_design[index][KEY_LONG]) {
-    Keyboard.write(btn_design[index][KEY_LONG]);
-  }
-} 
-
-#if VERSION_TYPE  >=  VERSION_EXT
-void onXRepeat(PushButton& btn){
-  
-  if (!x_repeat++)
-      btn_timer[btnX] = millis();
-}
-#endif  // VERSION_TYPE  >=  VERSION_EXT
-
-void onXRelease(PushButton& btn) {
-#if  VERSION_TYPE  >=  VERSION_EXT
-  unsigned long release_time = millis() - btn_timer[btnX];
-  char key = 0;
-  if (x_repeat < 3 ) 
-      key = 0;
-  if (x_repeat < 100)  // ca. 1sec
-      key = btn_design[btnX][KEY_PRESSED];
-  else if (x_repeat < 400)   // ca. 4sec
-     key = btn_design[btnX][KEY_LONG]; 
-  else // x_repeat >= 200)
-     key = btn_design[btnX][KEY_VERYLONG]; 
-#else
-  char key = btn_design[btnX][KEY_PRESSED];
-#endif
-  if (key) {
-    Keyboard.write(key); 
-  }
-  x_repeat = 0;
-}
-
-void onSTF_switch(PushButton& btn){
-  // use a BUTTON to switch between Vario or Speed To Fly mode
-  STF_key = (STF_key == 'V') ? 'S' : 'V';  // Toggling
-  Keyboard.write(STF_key);
+  encoder_synced = true;
 }
