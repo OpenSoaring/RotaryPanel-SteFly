@@ -83,19 +83,19 @@ const PROGMEM uint8_t default_pin_config[btnSize] = {
 // devices. The others belong to the panel: they started as copies of the
 // Remote Stick layouts of the same name and may be tuned independently, e.g.
 // when the panel is used next to a stick that already covers some functions.
-// The index is what $PSRCS,S,Layout,N selects and what the EEPROM stores, so
-// layout_basic stays first and new layouts are appended.
+// The panel reports this table, index and name, to the host, which shows
+// exactly these layouts; layout_basic stays first as the factory default.
 #include "layouts/advanced-layout.h"
 #include "layouts/android-layout.h"
 #include "layouts/android2-layout.h"
 #include "layouts/test-layout.h"
 
-const PROGMEM void* const all_layouts[] = {
-    layout_basic,      // from SteFlyRemoteCore, same on all devices
-    layout_advanced,   // w/ some dbl clicks and slow click behavior
-    layout_android,    // w/o dbl click
-    layout_android2,   // w/ dbl click
-    layout_test,       // test layout
+const RemoteLayout all_layouts[] PROGMEM = {
+    { layout_basic, layout_basic_name },       // from SteFlyRemoteCore, same on all devices
+    { layout_advanced, layout_advanced_name }, // w/ some dbl clicks and slow click behavior
+    { layout_android, layout_android_name },   // w/o dbl click
+    { layout_android2, layout_android2_name }, // w/ dbl click
+    { layout_test, layout_test_name },         // test layout
 };
 const uint8_t NUM_LAYOUTS = sizeof(all_layouts) / sizeof(all_layouts[0]);
 

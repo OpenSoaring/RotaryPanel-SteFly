@@ -1,3 +1,5 @@
+const char layout_test_name[] PROGMEM = "Test-Layout";
+
 const PROGMEM struct key_struct layout_test[btnSize] = {
     // Rotary Panel: taken over from the Remote Stick layout of the same
     // name as a starting point; it may be changed independently of the stick

@@ -1,3 +1,5 @@
+const char layout_advanced_name[] PROGMEM = "Advanced";
+
 const PROGMEM struct key_struct layout_advanced[btnSize] = {
     // Rotary Panel: taken over from the Remote Stick layout of the same
     // name as a starting point; it may be changed independently of the stick
