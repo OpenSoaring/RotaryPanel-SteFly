@@ -33,10 +33,11 @@ The layout rows are those of the Remote Stick:
 
 In mouse mode the encoders move the cursor vertically (left) and horizontally
 (right). Every encoder count moves it by a quarter of the layout's mouse
-distance (1 pixel with the shipped layouts) while the knob is turned slowly,
-and by two or four times that when it is turned faster. Both values, the
-double click window and the long press time can be changed from OpenSoar's
-device manage dialog (settings MouseStep, MouseAccel, DblClick, LongPress).
+distance (1 pixel with the shipped layouts), however fast the knob is
+turned; the acceleration of earlier builds is switched off since v4.2. The
+mouse step, the double click window and the long press time can be changed
+from OpenSoar's device manage dialog (settings MouseStep, DblClick,
+LongPress).
 
 All rows can be changed with the layout commands of the core, e.g.
 `$PSRCS,S,Layout,N` or `$PSRCK,S,Key,btn,slot,ext,key`; for the encoder rows

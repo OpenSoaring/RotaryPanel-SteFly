@@ -52,9 +52,9 @@ const char DefaultSerialNumber[] = "SF-SRP:00001";  // SteFly Rotary Panel
 // Factory values of the user settings (see RemoteSettings.h), changeable from
 // OpenSoar: double click window 350 ms and long press 900 ms like the stick;
 // in mouse mode one encoder count moves the cursor by a quarter of the
-// layout's distance (MouseStep 1 = 1 pixel with the shipped layouts), and
-// turning fast multiplies that by up to 4 (MouseAccel).
-const RemoteSettings default_settings = { 350, 900, 1, 4 };
+// layout's distance (MouseStep 1 = 1 pixel with the shipped layouts).  The
+// mouse acceleration is fixed at 1 for now (see RemoteSettings.h).
+const RemoteSettings default_settings = { 350, 900, 1, 1 };
 
 // The direction rows of the shared layouts, named after the encoder that
 // drives them. Turning an encoder so that its count rises selects the first
@@ -105,12 +105,11 @@ const long encoder_counts_per_step = 2;
 // Mouse mode works on single encoder counts instead of steps, so that the
 // cursor can be placed precisely. The distance of one count is set by the
 // MouseStep setting, in quarters of the layout's mouse distance (LongClick/
-// DblClick of a direction row). Turning faster multiplies it, so that the
-// cursor still crosses the screen in reasonable time; MouseAccel is the
-// highest multiplier:
+// DblClick of a direction row). Turning faster can multiply it, up to the
+// mouse acceleration, which is fixed at 1 for now (see RemoteSettings.h):
 //   time since the previous count of this encoder >= slow  -> x1
-//                                                  >= fast -> x MouseAccel/2
-//                                                  <  fast -> x MouseAccel
+//                                                  >= fast -> x accel/2
+//                                                  <  fast -> x accel
 const unsigned long encoder_mouse_slow_ms = 30;
 const unsigned long encoder_mouse_fast_ms = 10;
 // Upper limit of keyboard steps handled in one loop pass. Fast turning is not lost,
