@@ -5,7 +5,7 @@ XCSoar with three buttons and two rotary encoders with push buttons:
 <https://www.stefly.aero/product-category/stick_input_unit/rotary_modules>
 
 The panel is the same device as the SteFly Remote Stick
-(`Stick_Remote_Control_SteFly`), only with rotary encoders instead of the
+(`StickRemote-SteFly` on GitHub), only with rotary encoders instead of the
 joystick. Serial protocol, layout framework and EEPROM, watchdog, reset log,
 USB recovery and the Click/LongClick/DblClick handling come from the shared
 **SteFlyRemoteCore** library, so both devices behave the same and understand
@@ -46,7 +46,8 @@ Y distance of a mouse step. Turns of a knob are ignored while it is pressed.
 ## Building
 
 Libraries: SteFlyRemoteCore (installed as an Arduino library, e.g. as a
-directory junction `Documents\Arduino\libraries\SteFlyRemoteCore`), Encoder
+directory junction `Documents\Arduino\libraries\SteFlyRemoteCore` to the
+RemoteCore folder), Encoder
 (PJRC, 1.4.4), Keyboard, Mouse, Bounce2, r89m Buttons and r89m PushButton.
 
 Board: "SteFly Rotary Panel" (USB 1209:8502, product "Rotary Panel"), defined
