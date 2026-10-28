@@ -88,8 +88,6 @@ const PROGMEM uint8_t default_pin_config[btnSize] = {
 #include "layouts/advanced-layout.h"
 #include "layouts/android-layout.h"
 #include "layouts/android2-layout.h"
-#include "layouts/starterkey-layout.h"
-#include "layouts/starterkey2-layout.h"
 #include "layouts/test-layout.h"
 
 const PROGMEM void* const all_layouts[] = {
@@ -97,8 +95,6 @@ const PROGMEM void* const all_layouts[] = {
     layout_advanced,   // w/ some dbl clicks and slow click behavior
     layout_android,    // w/o dbl click
     layout_android2,   // w/ dbl click
-    layout_starterkey, // w/o dbl click
-    layout_starterkey2,// w/ dbl click
     layout_test,       // test layout
 };
 const uint8_t NUM_LAYOUTS = sizeof(all_layouts) / sizeof(all_layouts[0]);
