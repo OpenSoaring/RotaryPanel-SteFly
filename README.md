@@ -55,3 +55,8 @@ in `boards.local.txt` of the Remote Stick repository together with the stick's
 board and installed into the AVR core with its `tools\install-boards-local.ps1`.
 OpenSoar recognises the panel by this USB id. A build for the plain Arduino
 Leonardo works as well, but then the panel reports the Leonardo's id.
+
+Windows: the driver package in `windows-driver/` of the Remote Stick
+repository covers the panel as well. It only binds the usbser.sys of Windows
+to the serial interface and gives it the name "SteFly Rotary Panel" in the
+Device Manager; the keyboard and mouse work without it.
