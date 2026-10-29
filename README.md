@@ -52,12 +52,17 @@ RemoteCore folder), Encoder
 (PJRC, 1.4.4), Keyboard, Mouse, Bounce2, r89m Buttons and r89m PushButton.
 
 Board: "SteFly Rotary Panel" (USB 1209:8502, product "Rotary Panel"), defined
-in `boards.local.txt` of the Remote Stick repository together with the stick's
-board and installed into the AVR core with its `tools\install-boards-local.ps1`.
+in `extras/arduino/boards.local.txt` of SteFlyRemoteCore together with the
+stick's board and installed into the AVR core with
+`extras/tools/install-boards-local.ps1` of the library.
 OpenSoar recognises the panel by this USB id. A build for the plain Arduino
 Leonardo works as well, but then the panel reports the Leonardo's id.
 
-Windows: the driver package in `windows-driver/` of the Remote Stick
-repository covers the panel as well. It only binds the usbser.sys of Windows
+Windows: the driver package in `extras/windows-driver/` of SteFlyRemoteCore
+covers the panel as well. It only binds the usbser.sys of Windows
 to the serial interface and gives it the name "SteFly Rotary Panel" in the
 Device Manager; the keyboard and mouse work without it.
+
+Flashing a released firmware from the SteFly workspace, with the stick
+allowed to stay plugged in: `flash-panel-<x.y>.cmd`, or
+`py -3 RemoteCore\extras\tools\programmer.py --device panel`.
