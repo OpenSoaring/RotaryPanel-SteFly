@@ -65,4 +65,4 @@ Device Manager; the keyboard and mouse work without it.
 
 Flashing a released firmware from the SteFly workspace, with the stick
 allowed to stay plugged in: `flash-panel-<x.y>.cmd`, or
-`py -3 RemoteCore\extras\tools\programmer.py --device panel`.
+`python RemoteCore\extras\tools\programmer.py --device panel`.
