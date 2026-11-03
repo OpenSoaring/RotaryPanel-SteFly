@@ -41,10 +41,12 @@ const char* Device  = "Rotary Panel (SteFly)";
 const char* Date    = __DATE__;
 const char* Version = "v4.2.1";
 
-// check Linux delimiter and/or Window delimiter:
-const char* FileName  = (strrchr(__FILE__, '/') ?                     \
-            strrchr(__FILE__, '/') + 1 : (strrchr(__FILE__, '\\') ?   \
-            strrchr(__FILE__, '\\') + 1 : __FILE__));
+// The name of the sketch, written out instead of taken from __FILE__:
+// __FILE__ holds the whole build path, and taking the name from it only
+// pointed behind the folders, while the whole path stayed in RAM, around
+// 100 bytes depending on where the sketch was built.  The Remote Stick
+// cannot spare that RAM.
+const char* FileName  = "RotaryPanel.ino";
 
 // Written to a blank EEPROM on the first start.
 const char DefaultSerialNumber[] = "SF-SRP:00001";  // SteFly Rotary Panel
