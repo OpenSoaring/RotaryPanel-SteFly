@@ -64,5 +64,6 @@ to the serial interface and gives it the name "SteFly Rotary Panel" in the
 Device Manager; the keyboard and mouse work without it.
 
 Flashing a released firmware from the SteFly workspace, with the stick
-allowed to stay plugged in: `flash-panel-<x.y>.cmd`, or
+allowed to stay plugged in: `flash-panel-<version>.cmd` (e.g.
+`flash-panel-4.2.2.cmd`), or
 `python RemoteCore\extras\tools\programmer.py --device panel`.
