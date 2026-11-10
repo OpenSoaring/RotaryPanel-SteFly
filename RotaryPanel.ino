@@ -39,7 +39,7 @@ the sketch uses libraries from
 
 const char* Device  = "Rotary Panel (SteFly)";
 const char* Date    = __DATE__;
-const char* Version = "v4.2.2";
+const char* Version = "v4.2.3";
 
 // The name of the sketch, written out instead of taken from __FILE__:
 // __FILE__ holds the whole build path, and taking the name from it only
@@ -52,11 +52,11 @@ const char* FileName  = "RotaryPanel.ino";
 const char DefaultSerialNumber[] = "SF-SRP:00001";  // SteFly Rotary Panel
 
 // Factory values of the user settings (see RemoteSettings.h), changeable from
-// OpenSoar: double click window 350 ms and long press 900 ms like the stick;
+// OpenSoar: double click window 250 ms and long press 900 ms like the stick;
 // in mouse mode one encoder count moves the cursor by a quarter of the
 // layout's distance (MouseStep 1 = 1 pixel with the shipped layouts).  The
 // mouse acceleration is fixed at 1 for now (see RemoteSettings.h).
-const RemoteSettings default_settings = { 350, 900, 1, 1 };
+const RemoteSettings default_settings = { 250, 900, 1, 1 };
 
 // The direction rows of the shared layouts, named after the encoder that
 // drives them. Turning an encoder so that its count rises selects the first
