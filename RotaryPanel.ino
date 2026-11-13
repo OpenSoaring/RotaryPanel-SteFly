@@ -39,7 +39,7 @@ the sketch uses libraries from
 
 const char* Device  = "Rotary Panel (SteFly)";
 const char* Date    = __DATE__;
-const char* Version = "v4.2.4";
+const char* Version = "v4.3.0";
 
 // The name of the sketch, written out instead of taken from __FILE__:
 // __FILE__ holds the whole build path, and taking the name from it only
@@ -58,13 +58,21 @@ const char DefaultSerialNumber[] = "SF-SRP:00001";  // SteFly Rotary Panel
 // mouse acceleration is fixed at 1 for now (see RemoteSettings.h).
 const RemoteSettings default_settings = { 250, 900, 1, 1 };
 
-// The direction rows of the shared layouts, named after the encoder that
-// drives them. Turning an encoder so that its count rises selects the first
-// row of the pair, which matches the directions of the former rotary sketch:
-// left encoder up/down, right encoder left/right.
+// The direction rows of the shared layouts hold the pins of the encoders
+// and the keys of their turns; on the panel they are named after the knob
+// and the direction of the turn.  The left knob (push button = Enter) is
+// wired to the pins of the rows joyLeft/joyRight, the right knob (push
+// button = STF) to those of joyUp/joyDown.  Measured on the panel: turning
+// the left knob clockwise lets its count fall, turning the right knob
+// clockwise lets its count rise.  The layout table writes the keys of the
+// knobs under these names (see LAYOUTS.md).
+//
+// Up to 4.2 the sketch took the encoder of joyUp/joyDown for the left knob
+// and paired it with Enter, so pressing the left knob dropped the turns of
+// the right one and the other way round.
 enum {
-       encLeftUp    = joyUp,    encLeftDown   = joyDown,
-       encRightLeft = joyLeft,  encRightRight = joyRight
+       encLeftCW   = joyRight,  encLeftCCW  = joyLeft,
+       encRightCW  = joyUp,     encRightCCW = joyDown
 };
 
 // Factory wiring of the panel, see RemoteEEprom.h (pin config block).
@@ -81,33 +89,20 @@ const PROGMEM uint8_t default_pin_config[btnSize] = {
 };
 
 // --- Layouts of the panel --------------------------------------------------
-// The basic layout comes from the library and is the same on all SteFly
-// devices. The others belong to the panel: they started as copies of the
-// Remote Stick layouts of the same name and may be tuned independently, e.g.
-// when the panel is used next to a stick that already covers some functions.
-// The panel reports this table, index and name, to the host, which shows
-// exactly these layouts; layout_basic stays first as the factory default.
-#include "layouts/advanced-layout.h"
-#include "layouts/android-layout.h"
-#include "layouts/android2-layout.h"
-#include "layouts/test-layout.h"
-
-const RemoteLayout all_layouts[] PROGMEM = {
-    { layout_basic, layout_basic_name },       // from SteFlyRemoteCore, same on all devices
-    { layout_advanced, layout_advanced_name }, // w/ some dbl clicks and slow click behavior
-    { layout_android, layout_android_name },   // w/o dbl click
-    { layout_android2, layout_android2_name }, // w/ dbl click
-    { layout_test, layout_test_name },         // test layout
-};
-const uint8_t NUM_LAYOUTS = sizeof(all_layouts) / sizeof(all_layouts[0]);
+// The layouts are generated from the table SteFly-Remote-Layouts.xlsx of
+// SteFlyRemoteCore (extras/layouts) by extras/tools/layouts-from-xlsx.py:
+// layouts/layouts.h holds the key maps and the table all_layouts[] that the
+// panel reports to the host, LAYOUTS.md their description.  Index 0 is the
+// factory default.
+#include "layouts/layouts.h"
 
 // Encoder counts per step. The former rotary sketch divided the encoder
 // position by 2, which is kept here so that the panel feels the same.
 const long encoder_counts_per_step = 2;
 // Mouse mode works on single encoder counts instead of steps, so that the
 // cursor can be placed precisely. The distance of one count is set by the
-// MouseStep setting, in quarters of the layout's mouse distance (LongClick/
-// DblClick of a direction row). Turning faster can multiply it, up to the
+// MouseStep setting, in quarters of the layout's mouse distance (JoyMouse of
+// a direction row). Turning faster can multiply it, up to the
 // mouse acceleration, which is fixed at 1 for now (see RemoteSettings.h):
 //   time since the previous count of this encoder >= slow  -> x1
 //                                                  >= fast -> x accel/2
@@ -118,6 +113,11 @@ const unsigned long encoder_mouse_fast_ms = 10;
 // the rest is sent in the following passes, but the loop keeps serving the
 // buttons, the watchdog and the serial port in between.
 const uint8_t encoder_max_steps_per_pass = 4;
+// Counts of the first step of a knob that is turned while it is pressed.
+// Pressing a knob easily moves it by a count or two, which must not send
+// the key of a pressed turn and swallow the click; the value is a first
+// guess, to be checked on the panel.
+const long encoder_pressed_counts = 2 * encoder_counts_per_step;
 
 struct EncoderChannel {
   uint8_t rowPlus;    // row selected while the count rises (holds pin A)
@@ -125,8 +125,8 @@ struct EncoderChannel {
   uint8_t rowPush;    // push button of this encoder
 };
 const EncoderChannel encoder_channel[] = {
-  { encLeftUp,    encLeftDown,   btnEnter },  // left encoder
-  { encRightLeft, encRightRight, btnSTF   },  // right encoder
+  { encLeftCCW,  encLeftCW,   btnEnter },  // left knob
+  { encRightCW,  encRightCCW, btnSTF   },  // right knob
 };
 const uint8_t encoder_count = sizeof(encoder_channel) / sizeof(encoder_channel[0]);
 
@@ -138,6 +138,8 @@ Encoder* const encoder = reinterpret_cast<Encoder*>(encoder_storage);
 bool encoder_used[encoder_count];
 long encoder_position[encoder_count];   // position already turned into steps
 unsigned long encoder_mouse_time[encoder_count];  // time of the last mouse count
+bool encoder_held[encoder_count];          // knob pressed in the last pass
+bool encoder_pressed_turn[encoder_count];  // knob turned while pressed
 bool encoder_synced = false;
 
 // ----------------------------------------------------------------------------
@@ -183,8 +185,8 @@ void encoderMouseMove(uint8_t c, long counts) {
   int accel = settings.mouse_accel;
   int factor = (dt >= encoder_mouse_slow_ms) ? 1 :
                (dt >= encoder_mouse_fast_ms) ? max(1, accel / 2) : accel;
-  Mouse.move(remoteMouseDistance(btn_design[row].JoyX.key, n, factor),
-             remoteMouseDistance(btn_design[row].JoyY.key, n, factor));
+  Mouse.move(remoteMouseDistance(btn_design[row].JoyMouse.ext, n, factor),
+             remoteMouseDistance(btn_design[row].JoyMouse.key, n, factor));
 }
 
 // ----------------------------------------------------------------------------
@@ -197,11 +199,41 @@ void remoteDeviceUpdate() {
     long position = encoder[c].read();
     // Turns made during the start delay are dropped instead of being sent
     // as a burst of keys once the panel becomes active.
-    // While the knob is pressed, its turns are dropped as well: pressing a
-    // knob easily moves it by a count or two, which must not end up as an
-    // arrow key next to the Enter or STF action - the same reason why the
-    // stick ignores the joystick directions while Enter is pressed.
-    if (!encoder_synced || button[ch.rowPush].isPressed()) {
+    if (!encoder_synced) {
+      encoder_position[c] = position;
+      continue;
+    }
+    // While the knob is pressed, a full step sends the layout's key for a
+    // pressed turn (e.g. SHIFT+UP) and uses up the press, so that it sends
+    // no click on its release.  Without such a key, and in mouse mode, the
+    // turns are dropped: pressing a knob easily moves it by a count or two,
+    // which must not end up as an arrow key next to the Enter or STF
+    // action - the same reason why the stick ignores the joystick
+    // directions while Enter is pressed.
+    // The first pressed step needs encoder_pressed_counts, so that the
+    // counts a press itself causes do not yet count as a turn.
+    if (button[ch.rowPush].isPressed()) {
+      if (!encoder_held[c]) {
+        encoder_held[c] = true;
+        encoder_pressed_turn[c] = false;
+      }
+      long diff = position - encoder_position[c];
+      long need = encoder_pressed_turn[c] ? encoder_counts_per_step : encoder_pressed_counts;
+      if (mouse_active) {
+        encoder_position[c] = position;
+      } else if (diff >= need || diff <= -need) {
+        uint8_t row = diff > 0 ? ch.rowPlus : ch.rowMinus;
+        encoder_position[c] += diff > 0 ? need : -need;
+        encoder_pressed_turn[c] = true;
+        if (!sendPressedTurn(row, ch.rowPush))
+          encoder_position[c] = position;   // no key: drop the turn
+      }
+      continue;
+    }
+    if (encoder_held[c]) {
+      // just released: drop what the press left over, a part of a step
+      // or the counts of a press without a pressed turn
+      encoder_held[c] = false;
       encoder_position[c] = position;
       continue;
     }

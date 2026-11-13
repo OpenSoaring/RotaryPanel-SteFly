@@ -11,28 +11,33 @@ USB recovery and the Click/LongClick/DblClick handling come from the shared
 **SteFlyRemoteCore** library, so both devices behave the same and understand
 the same `$PSRC...` commands.
 
-The layouts in `layouts/` belong to the panel. They started as copies of the
-Remote Stick layouts of the same name and can be tuned independently, e.g.
-when the panel is used next to a stick that already covers some functions.
-Only the basic layout (index 0) comes from the library and is the same on
-both devices.
+The layouts of the panel (`layouts/layouts.h`) and their description
+(**[LAYOUTS.md](LAYOUTS.md)**) are generated from the table
+`extras/layouts/SteFly-Remote-Layouts.xlsx` of SteFlyRemoteCore by its tool
+`extras/tools/layouts-from-xlsx.py`; they are changed in the table, not in
+the generated files.
 
 ## Controls
 
 The layout rows are those of the Remote Stick:
 
-| Row | Control                     | Basic layout                        |
-|-----|-----------------------------|-------------------------------------|
-| 0   | Fn button (pin 14)          | toggle mouse / keyboard mode        |
-| 1   | M button (pin 16)           | F1 (QuickMenu), long: M (audio menu)|
-| 2   | X button (pin 15)           | ESC, long: X (quit / shutdown)      |
-| 3   | right knob push (pin 8)     | toggle STF / Vario                  |
-| 4   | left knob push (pin 9)      | Enter (mouse click in mouse mode), long (2 s): reset |
-| 5/6 | left encoder (pins 3/2)     | Up / Down                           |
-| 7/8 | right encoder (pins 1/0)    | Left / Right                        |
+| Row | Control                                   | Layout Basic1.2                 |
+|-----|-------------------------------------------|---------------------------------|
+| 0   | Fn button (pin 14)                        | w                               |
+| 1   | M button (pin 16)                         | F1 (QuickMenu)                  |
+| 2   | X button (pin 15)                         | ESC, long: x (quit / shutdown)  |
+| 3   | right knob push (pin 8)                   | Enter, long: t (STF / Vario)    |
+| 4   | left knob push (pin 9)                    | Enter (mouse click in mouse mode), long (2 s): reset |
+| 5/6 | right knob, clockwise / anticlockwise (pins 3/2) | Right / Left             |
+| 7/8 | left knob, anticlockwise / clockwise (pins 1/0)  | Down / Up                |
 
-In mouse mode the encoders move the cursor vertically (left) and horizontally
-(right). Every encoder count moves it by a quarter of the layout's mouse
+Up to 4.2 the sketch took the encoder on the pins 3/2 for the left knob;
+measured on the panel it is the right one, so in 4.2 the left knob sent
+Left/Right and the right knob Up/Down, and pressing one knob held back the
+turns of the other.
+
+In mouse mode the knobs move the cursor in the direction of their arrow
+keys. Every encoder count moves it by a quarter of the layout's mouse
 distance (1 pixel with the shipped layouts), however fast the knob is
 turned; the acceleration of earlier builds is switched off since v4.2. The
 mouse step, the double click window and the long press time can be changed
@@ -41,8 +46,10 @@ LongPress).
 
 All rows can be changed with the layout commands of the core, e.g.
 `$PSRCS,S,Layout,N` or `$PSRCK,S,Key,btn,slot,ext,key`; for the encoder rows
-5..8, slot 0 is the key of one encoder step and slots 1 and 2 hold the X and
-Y distance of a mouse step. Turns of a knob are ignored while it is pressed.
+5..8, slot 0 is the key of one encoder step, slot 1 the X (ext) and Y (key)
+distance of a mouse step and slot 2 the key of a step turned while the knob
+is pressed. A pressed turn uses up the press (no click, no reset); without
+a key for it the turns of a pressed knob are ignored.
 
 ## Building
 
