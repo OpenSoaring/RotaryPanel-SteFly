@@ -38,11 +38,13 @@ the sketch uses libraries from
 // In mouse mode the right knob is the right mouse button, the left knob the
 // left one.
 #define REMOTE_STF_MOUSE_RIGHT
+// The panel has the setting Knobs, see RemoteSettings.h and keyRow().
+#define REMOTE_KNOBS
 #include <SteFlyRemoteCore.h>
 
 const char* Device  = "Rotary Panel (SteFly)";
 const char* Date    = __DATE__;
-const char* Version = "v4.3.3";
+const char* Version = "v4.3.4";
 
 // The name of the sketch, written out instead of taken from __FILE__:
 // __FILE__ holds the whole build path, and taking the name from it only
@@ -59,7 +61,7 @@ const char DefaultSerialNumber[] = "SF-SRP:00001";  // SteFly Rotary Panel
 // in mouse mode one encoder count moves the cursor by a quarter of the
 // layout's distance (MouseStep 1 = 1 pixel with the shipped layouts).  The
 // mouse acceleration is fixed at 1 for now (see RemoteSettings.h).
-const RemoteSettings default_settings = { 250, 900, 1, 1 };
+const RemoteSettings default_settings = { 250, 900, 1, 1, 0 };
 
 // The direction rows of the shared layouts hold the pins of the encoders
 // and the keys of their turns; on the panel they are named after the knob
@@ -123,8 +125,8 @@ const uint8_t encoder_max_steps_per_pass = 4;
 const long encoder_pressed_counts = 2 * encoder_counts_per_step;
 
 struct EncoderChannel {
-  uint8_t rowPlus;    // row selected while the count rises (holds pin A)
-  uint8_t rowMinus;   // row selected while the count falls (holds pin B)
+  uint8_t rowPlus;    // row holding pin A (with Knobs 0 the row of a rising count)
+  uint8_t rowMinus;   // row holding pin B (with Knobs 0 the row of a falling count)
   uint8_t rowPush;    // push button of this encoder
 };
 const EncoderChannel encoder_channel[] = {
@@ -132,6 +134,30 @@ const EncoderChannel encoder_channel[] = {
   { encRightCW,  encRightCCW, btnSTF   },  // right knob
 };
 const uint8_t encoder_count = sizeof(encoder_channel) / sizeof(encoder_channel[0]);
+
+// The row whose keys a knob turn sends.  The layout gives the vertical
+// knob the rows of the left knob (encLeftCW = down, encLeftCCW = up) and
+// the horizontal one those of the right knob (encRightCW = right,
+// encRightCCW = left).  The setting Knobs (RemoteSettings.h) only chooses
+// which knob is the vertical one and which way each turns, for every
+// layout; the keys, the mouse distances and the keys of a pressed turn of
+// those rows stay as the layout has them:
+//   +1  the knobs swapped: the right knob moves up and down
+//   +2  the up/down knob reversed: clockwise up
+//   +4  the left/right knob reversed: clockwise left
+// A rising count is anticlockwise on the left knob and clockwise on the
+// right one (measured on the panel).
+uint8_t keyRow(uint8_t c, bool up) {
+  const uint8_t k = settings.knob_turn;
+  bool clockwise = (c == 0) ? !up : up;
+  bool vertical = (c == ((k & 1) ? 1 : 0));
+  if (vertical) {
+    if (k & 2) clockwise = !clockwise;
+    return clockwise ? encLeftCW : encLeftCCW;
+  }
+  if (k & 4) clockwise = !clockwise;
+  return clockwise ? encRightCW : encRightCCW;
+}
 
 // The encoders are constructed in remoteDeviceSetup(), after the pin
 // configuration has been read from the EEPROM, in the same way as the push
@@ -180,8 +206,7 @@ void encoderKeyStep(uint8_t row) {
 // row is selected by the sign of the counts, the distance per count by the
 // layout and by how fast the knob is turned.
 void encoderMouseMove(uint8_t c, long counts) {
-  const EncoderChannel &ch = encoder_channel[c];
-  uint8_t row = counts > 0 ? ch.rowPlus : ch.rowMinus;
+  uint8_t row = keyRow(c, counts > 0);
   long n = counts > 0 ? counts : -counts;
   unsigned long dt = time_now - encoder_mouse_time[c];
   encoder_mouse_time[c] = time_now;
@@ -197,8 +222,7 @@ void encoderMouseMove(uint8_t c, long counts) {
 // layout: the direction comes from that code, the distance per count from
 // the row's mouse distance (the layout's mouse step), like in mouse mode.
 void encoderPressedMouse(uint8_t c, long counts) {
-  const EncoderChannel &ch = encoder_channel[c];
-  uint8_t row = counts > 0 ? ch.rowPlus : ch.rowMinus;
+  uint8_t row = keyRow(c, counts > 0);
   long n = counts > 0 ? counts : -counts;
   const sKey &m = btn_design[row].JoyMouse;
   int8_t step = max(abs((int8_t)m.ext), abs((int8_t)m.key));
@@ -248,7 +272,7 @@ void remoteDeviceUpdate() {
       }
       long diff = position - encoder_position[c];
       long need = encoder_pressed_turn[c] ? encoder_counts_per_step : encoder_pressed_counts;
-      uint8_t row = diff > 0 ? ch.rowPlus : ch.rowMinus;
+      uint8_t row = keyRow(c, diff > 0);
       if (diff != 0 && isMouseMove(btn_design[row].JoyPressed)) {
         // A mouse move: the first step starts the mouse mode of a pressed
         // turn (and uses up the press), then every count moves the mouse.
@@ -300,10 +324,10 @@ void remoteDeviceUpdate() {
       long diff = position - encoder_position[c];
       if (diff >= encoder_counts_per_step) {
         encoder_position[c] += encoder_counts_per_step;
-        encoderKeyStep(ch.rowPlus);
+        encoderKeyStep(keyRow(c, true));
       } else if (diff <= -encoder_counts_per_step) {
         encoder_position[c] -= encoder_counts_per_step;
-        encoderKeyStep(ch.rowMinus);
+        encoderKeyStep(keyRow(c, false));
       } else {
         break;
       }

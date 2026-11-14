@@ -90,24 +90,62 @@ layout never changes the direction of a knob.
 
 ### Changing it for yourself
 
-Every key of the active layout can be changed on the panel itself, and the
-change stays in its EEPROM. A dialog for this is planned in OpenSoar; until
-then the commands go over the serial port of the panel, e.g. from the
-serial monitor of the Arduino IDE (9600 baud, line ending "Newline"; the
-NMEA checksum may be left out):
+The usual variants are a setting of the panel, `Knobs`, which applies to
+every layout and stays when another layout is chosen. It is the sum of
+three switches on top of the factory setting 0 (left knob up/down,
+clockwise down; right knob left/right, clockwise right, like V4):
+
+| Add | Effect                                                    |
+|-----|-----------------------------------------------------------|
+| +1  | the knobs swapped: the right knob moves up and down       |
+| +2  | the up/down knob reversed: clockwise up                   |
+| +4  | the left/right knob reversed: clockwise left              |
+
+| Knobs | Left knob                   | Right knob                  | Like                          |
+|-------|-----------------------------|-----------------------------|-------------------------------|
+| 0     | up/down, clockwise down     | left/right, clockwise right | V4, factory setting           |
+| 1     | left/right, clockwise right | up/down, clockwise down     | the knobs swapped             |
+| 2     | up/down, clockwise up       | left/right, clockwise right | V4 with up/down reversed      |
+| 3     | left/right, clockwise right | up/down, clockwise up       | RotaryModule 1.1/2.0, v4.2.x  |
+
+The values 4 to 7 also reverse the left/right knob; together with the
+other switches they make up for a panel whose encoder lines are connected
+the other way round, too (the end-of-line test corrects such a board in
+its pin configuration instead, see below).
+
+The setting only decides which knob turn sends which of the layout's turn
+keys; the keys themselves, the mouse directions and the keys of a pressed
+turn (e.g. SHIFT+arrow, MOUSE-DOWN in Special) come from the layout as
+before, and the push buttons, the reset and the mouse buttons stay where
+they are. It is meant for OpenSoar's device manage dialog, next to
+DblClick, LongPress and MouseStep (planned); until then it is set over the
+serial port of the panel, e.g. from the serial monitor of the Arduino IDE
+(9600 baud, line ending "Newline"; the NMEA checksum may be left out):
+
+```
+$PSRCS,S,Knobs,1
+```
+
+and read back in the settings block (`$PSRCI,R,Settings`). It needs
+firmware v4.3.4 or later.
+
+For any other behaviour, e.g. only one knob reversed, every key of the
+active layout can be changed on the panel itself with
 
 ```
 $PSRCK,S,Key,<row>,<slot>,<ext>,<key>
 ```
 
-All values are decimal. For the knob rows (see the table under Controls)
+over the same serial port; the change stays in the EEPROM. All values are
+decimal. For the knob rows (see the table under Controls)
 slot 0 is the key of a turn, slot 1 the mouse step (ext = X, key = Y, a
 negative value as 256 minus the amount, e.g. 252 for -4) and slot 2 the key
 of a turn while pressed (ext 32 = SHIFT). Arrow keys: up 218, down 217,
 left 216, right 215.
 
-The turning of RotaryModule 1.1 and 2.0 (left knob left/right, right knob
-up/down, clockwise right and up) is set with these twelve commands:
+The rows are those of the setting Knobs 0 (see the table under Controls).
+As an example, the turning of RotaryModule 1.1 and 2.0 (the same as
+Knobs 3) written into the layout itself takes these twelve commands:
 
 ```
 $PSRCK,S,Key,5,0,0,218     right knob clockwise: up
@@ -124,8 +162,8 @@ $PSRCK,S,Key,8,1,4,0         mouse right
 $PSRCK,S,Key,8,2,32,215      pressed: SHIFT+right
 ```
 
-(only the command, without the comment). Only reversing the left knob
-(clockwise up) needs the rows 7 and 8 with up and down swapped. A pressed
+(only the command, without the comment; with Knobs 0). Only reversing the
+left knob (clockwise up) needs the rows 7 and 8 with up and down swapped. A pressed
 turn that should send nothing gets `<ext>,<key>` = `0,0`.
 
 A layout changed this way becomes the panel's own layout: the panel keeps
