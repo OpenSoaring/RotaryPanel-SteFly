@@ -29,7 +29,13 @@ The layout rows are those of the Remote Stick:
 | 3   | right knob push (pin 8)                   | Enter, long: t (STF / Vario)    |
 | 4   | left knob push (pin 9)                    | Enter (mouse click in mouse mode), long (2 s): reset |
 | 5/6 | right knob, clockwise / anticlockwise (pins 3/2) | Right / Left             |
-| 7/8 | left knob, anticlockwise / clockwise (pins 1/0)  | Down / Up                |
+| 7/8 | left knob, anticlockwise / clockwise (pins 1/0)  | Up / Down                |
+
+All layouts turn the knobs like the sketch RotaryEncoderButtonXCsoarV4: the
+left knob moves up and down, clockwise down, the right knob left and right,
+clockwise right, so that clockwise is always the next field or a larger
+value. RotaryModule 1.1 and 2.0 had the left knob horizontal and the right
+one vertical, clockwise up; who wants that sets up a layout of his own.
 
 Up to 4.2 the sketch took the encoder on the pins 3/2 for the left knob;
 measured on the panel it is the right one, so in 4.2 the left knob sent

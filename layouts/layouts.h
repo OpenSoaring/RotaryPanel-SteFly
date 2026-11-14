@@ -19,8 +19,8 @@ const PROGMEM struct key_struct layout_basic12[btnSize] = {
 /* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {0,0} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {0,0} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {0,KEY_DOWN_ARROW}, {0,4}, {0,0} },  // Left knob anticlockwise
-/* 8 joyRight */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {0,0} },  // Left knob clockwise
+/* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {0,0} },  // Left knob anticlockwise
+/* 8 joyRight */ { {0,KEY_DOWN_ARROW}, {0,4}, {0,0} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -33,8 +33,8 @@ const PROGMEM struct key_struct layout_basic21[btnSize] = {
 /* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {0,0} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {0,0} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {0,KEY_DOWN_ARROW}, {0,4}, {0,0} },  // Left knob anticlockwise
-/* 8 joyRight */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {0,0} },  // Left knob clockwise
+/* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {0,0} },  // Left knob anticlockwise
+/* 8 joyRight */ { {0,KEY_DOWN_ARROW}, {0,4}, {0,0} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -47,8 +47,8 @@ const PROGMEM struct key_struct layout_basic41[btnSize] = {
 /* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {0,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob anticlockwise
-/* 8 joyRight */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob clockwise
+/* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
+/* 8 joyRight */ { {0,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -61,8 +61,8 @@ const PROGMEM struct key_struct layout_standard[btnSize] = {
 /* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {0,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob anticlockwise
-/* 8 joyRight */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob clockwise
+/* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
+/* 8 joyRight */ { {0,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -75,8 +75,8 @@ const PROGMEM struct key_struct layout_advanced[btnSize] = {
 /* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,'g'} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {0,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob anticlockwise
-/* 8 joyRight */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob clockwise
+/* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
+/* 8 joyRight */ { {0,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -89,8 +89,8 @@ const PROGMEM struct key_struct layout_alternativ1[btnSize] = {
 /* 4 btnEnter */ { {KEY_MOD_ALT,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {KEY_MOD_ALT,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {KEY_MOD_ALT,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {KEY_MOD_ALT,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob anticlockwise
-/* 8 joyRight */ { {KEY_MOD_ALT,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob clockwise
+/* 7 joyLeft  */ { {KEY_MOD_ALT,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
+/* 8 joyRight */ { {KEY_MOD_ALT,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -103,8 +103,8 @@ const PROGMEM struct key_struct layout_alternativ2[btnSize] = {
 /* 4 btnEnter */ { {KEY_MOD_CTRL,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {KEY_MOD_CTRL,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {KEY_MOD_CTRL,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {KEY_MOD_CTRL,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob anticlockwise
-/* 8 joyRight */ { {KEY_MOD_CTRL,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob clockwise
+/* 7 joyLeft  */ { {KEY_MOD_CTRL,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
+/* 8 joyRight */ { {KEY_MOD_CTRL,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -117,8 +117,8 @@ const PROGMEM struct key_struct layout_mouse1[btnSize] = {
 /* 4 btnEnter */ { {KEY_MOD_ALT,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {KEY_MOD_ALT,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {KEY_MOD_ALT,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {KEY_MOD_ALT,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob anticlockwise
-/* 8 joyRight */ { {KEY_MOD_ALT,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob clockwise
+/* 7 joyLeft  */ { {KEY_MOD_ALT,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
+/* 8 joyRight */ { {KEY_MOD_ALT,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -131,8 +131,8 @@ const PROGMEM struct key_struct layout_mouse2[btnSize] = {
 /* 4 btnEnter */ { {KEY_MOD_CTRL,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {KEY_MOD_CTRL,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {KEY_MOD_CTRL,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {KEY_MOD_CTRL,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob anticlockwise
-/* 8 joyRight */ { {KEY_MOD_CTRL,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob clockwise
+/* 7 joyLeft  */ { {KEY_MOD_CTRL,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
+/* 8 joyRight */ { {KEY_MOD_CTRL,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -145,8 +145,8 @@ const PROGMEM struct key_struct layout_special[btnSize] = {
 /* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, KEY_MOUSE_RIGHT },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, KEY_MOUSE_LEFT },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {0,KEY_DOWN_ARROW}, {0,4}, KEY_MOUSE_DOWN },  // Left knob anticlockwise
-/* 8 joyRight */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, KEY_MOUSE_UP },  // Left knob clockwise
+/* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, KEY_MOUSE_UP },  // Left knob anticlockwise
+/* 8 joyRight */ { {0,KEY_DOWN_ARROW}, {0,4}, KEY_MOUSE_DOWN },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
@@ -159,8 +159,8 @@ const PROGMEM struct key_struct layout_test[btnSize] = {
 /* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {KEY_MOD_ALT,KEY_RETURN} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
-/* 7 joyLeft  */ { {0,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob anticlockwise
-/* 8 joyRight */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob clockwise
+/* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
+/* 8 joyRight */ { {0,KEY_DOWN_ARROW}, {0,4}, {KEY_MOD_SHIFT,KEY_DOWN_ARROW} },  // Left knob clockwise
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 

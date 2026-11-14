@@ -13,7 +13,7 @@ A layout with MOUSE-UP, MOUSE-DOWN, MOUSE-LEFT or MOUSE-RIGHT under
 that the panel works as keys and as a mouse without a mode key:
 
 1. Press a knob and turn it: the mouse moves in the direction the table
-   names (e.g. left knob up and down, right knob left and right). The
+   names (e.g. left knob down when turned clockwise, right knob right). The
    first step needs a little more turning than the others, so that the
    press alone does not move the mouse. The panel switches to mouse mode
    and reports `Mouse`.
@@ -34,8 +34,8 @@ MOUSE key.
 
 | Nr | Name | Purpose | Requires |
 |---:|---|---|---|
-| 0 | Basic1.2 | Wie der Sketch RotaryModule 1.2 | jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N |
-| 1 | Basic2.1 | Wie der Sketch RotaryModule 2.0+ mit Maus | jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N |
+| 0 | Basic1.2 | Wie der Sketch RotaryModule 1.2, Drehrichtung wie V4 | jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N |
+| 1 | Basic2.1 | Wie der Sketch RotaryModule 2.0+ mit Maus, Drehrichtung wie V4 | jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N |
 | 2 | Basic4.1 | Wie der Sketch RotaryModule V4 | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
 | 3 | Standard | ab jetzt die Standard-Belegung (mit einzelnen Dbl-Clicks, außer bei Return und Esc) | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
 | 4 | Advanced | ab jetzt die Standard-Belegung mit allen Dbl-Clicks | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
@@ -48,7 +48,7 @@ MOUSE key.
 
 ## 0 Basic1.2
 
-Wie der Sketch RotaryModule 1.2
+Wie der Sketch RotaryModule 1.2, Drehrichtung wie V4
 
 Ohne Maus; Fn = F5.
 
@@ -64,14 +64,14 @@ Requires: jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | UP | DOWN | - | - |
+| Left knob | DOWN | UP | - | - |
 | Right knob | RIGHT | LEFT | - | - |
 
 Mouse step: 4
 
 ## 1 Basic2.1
 
-Wie der Sketch RotaryModule 2.0+ mit Maus
+Wie der Sketch RotaryModule 2.0+ mit Maus, Drehrichtung wie V4
 
 Fn schaltet den Maus-Modus.
 
@@ -87,7 +87,7 @@ Requires: jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | UP | DOWN | - | - |
+| Left knob | DOWN | UP | - | - |
 | Right knob | RIGHT | LEFT | - | - |
 
 Mouse step: 4
@@ -110,7 +110,7 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | UP | DOWN | SHIFT+UP | SHIFT+DOWN |
+| Left knob | DOWN | UP | SHIFT+DOWN | SHIFT+UP |
 | Right knob | RIGHT | LEFT | SHIFT+RIGHT | SHIFT+LEFT |
 
 Mouse step: 4
@@ -131,7 +131,7 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | UP | DOWN | SHIFT+UP | SHIFT+DOWN |
+| Left knob | DOWN | UP | SHIFT+DOWN | SHIFT+UP |
 | Right knob | RIGHT | LEFT | SHIFT+RIGHT | SHIFT+LEFT |
 
 Mouse step: 4
@@ -152,7 +152,7 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | UP | DOWN | SHIFT+UP | SHIFT+DOWN |
+| Left knob | DOWN | UP | SHIFT+DOWN | SHIFT+UP |
 | Right knob | RIGHT | LEFT | SHIFT+RIGHT | SHIFT+LEFT |
 
 Mouse step: 4
@@ -175,7 +175,7 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | ALT+UP | ALT+DOWN | ALT+SHIFT+UP | ALT+SHIFT+DOWN |
+| Left knob | ALT+DOWN | ALT+UP | ALT+SHIFT+DOWN | ALT+SHIFT+UP |
 | Right knob | ALT+RIGHT | ALT+LEFT | ALT+SHIFT+RIGHT | ALT+SHIFT+LEFT |
 
 Mouse step: 4
@@ -198,7 +198,7 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | CTRL+UP | CTRL+DOWN | CTRL+SHIFT+UP | CTRL+SHIFT+DOWN |
+| Left knob | CTRL+DOWN | CTRL+UP | CTRL+SHIFT+DOWN | CTRL+SHIFT+UP |
 | Right knob | CTRL+RIGHT | CTRL+LEFT | CTRL+SHIFT+RIGHT | CTRL+SHIFT+LEFT |
 
 Mouse step: 4
@@ -221,7 +221,7 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | ALT+UP | ALT+DOWN | ALT+SHIFT+UP | ALT+SHIFT+DOWN |
+| Left knob | ALT+DOWN | ALT+UP | ALT+SHIFT+DOWN | ALT+SHIFT+UP |
 | Right knob | ALT+RIGHT | ALT+LEFT | ALT+SHIFT+RIGHT | ALT+SHIFT+LEFT |
 
 Mouse step: 4
@@ -244,7 +244,7 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | CTRL+UP | CTRL+DOWN | CTRL+SHIFT+UP | CTRL+SHIFT+DOWN |
+| Left knob | CTRL+DOWN | CTRL+UP | CTRL+SHIFT+DOWN | CTRL+SHIFT+UP |
 | Right knob | CTRL+RIGHT | CTRL+LEFT | CTRL+SHIFT+RIGHT | CTRL+SHIFT+LEFT |
 
 Mouse step: 4
@@ -253,7 +253,7 @@ Mouse step: 4
 
 Wie Standard; gedrueckt drehen bewegt die Maus
 
-Alle Tasten wie Standard. Knopf gedrueckt drehen bewegt die Maus (links hoch/runter, rechts links/rechts) und schaltet in den Maus-Modus. Nach dem Loslassen bleibt der Maus-Modus: Klick links = linke Maustaste, Klick rechts = rechte Maustaste; erneut gedrueckt drehen bewegt die Maus weiter. Drehen ohne Druecken oder eine der Tasten Fn, M, X beendet den Maus-Modus; diese Drehung sendet nichts, erst die naechste Raste ist wieder ein Pfeil. Lang links bleibt Reset, ausser der Knopf wurde dabei gedreht.
+Alle Tasten wie Standard. Knopf gedrueckt drehen bewegt die Maus (links im Uhrzeigersinn runter, rechts im Uhrzeigersinn rechts) und schaltet in den Maus-Modus. Nach dem Loslassen bleibt der Maus-Modus: Klick links = linke Maustaste, Klick rechts = rechte Maustaste; erneut gedrueckt drehen bewegt die Maus weiter. Drehen ohne Druecken oder eine der Tasten Fn, M, X beendet den Maus-Modus; diese Drehung sendet nichts, erst die naechste Raste ist wieder ein Pfeil. Lang links bleibt Reset, ausser der Knopf wurde dabei gedreht.
 
 Requires: jede App; Firmware ab 4.3.1; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N
 
@@ -267,7 +267,7 @@ Requires: jede App; Firmware ab 4.3.1; Layout waehlen nur in OpenSoar (Geraete-D
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | UP | DOWN | MOUSE-UP | MOUSE-DOWN |
+| Left knob | DOWN | UP | MOUSE-DOWN | MOUSE-UP |
 | Right knob | RIGHT | LEFT | MOUSE-RIGHT | MOUSE-LEFT |
 
 A pressed turn moves the mouse (MOUSE-UP etc.), see "Mouse by pressed turns" above.
@@ -294,7 +294,7 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Knob | turn + | turn - | pressed + | pressed - |
 |---|---|---|---|---|
-| Left knob | UP | DOWN | SHIFT+UP | SHIFT+DOWN |
+| Left knob | DOWN | UP | SHIFT+DOWN | SHIFT+UP |
 | Right knob | RIGHT | LEFT | SHIFT+RIGHT | SHIFT+LEFT |
 
 Mouse step: 4
