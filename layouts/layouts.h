@@ -136,6 +136,20 @@ const PROGMEM struct key_struct layout_mouse2[btnSize] = {
 /* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
 };
 
+const char layout_special_name[] PROGMEM = "Special";
+const PROGMEM struct key_struct layout_special[btnSize] = {
+/* 0 btnFn    */ { {0,'w'}, {0,'e'}, {0,'b'} },  // Fn
+/* 1 btnMenu  */ { {0,KEY_F1}, {0,'m'}, {0,'d'} },  // M
+/* 2 btnX     */ { {0,KEY_ESC}, {0,'x'}, {0,'f'} },  // X
+/* 3 btnSTF   */ { {0,KEY_RETURN}, {0,'t'}, {0,0} },  // Right knob (STF)
+/* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, KEY_MOUSE_RIGHT },  // Right knob clockwise
+/* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, KEY_MOUSE_LEFT },  // Right knob anticlockwise
+/* 7 joyLeft  */ { {0,KEY_DOWN_ARROW}, {0,4}, KEY_MOUSE_DOWN },  // Left knob anticlockwise
+/* 8 joyRight */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, KEY_MOUSE_UP },  // Left knob clockwise
+/* 9 btnPTT   */ { {0,0}, {0,0}, {0,0} },  // not used
+};
+
 const char layout_test_name[] PROGMEM = "Test";
 const PROGMEM struct key_struct layout_test[btnSize] = {
 /* 0 btnFn    */ { {0,'F'}, {KEY_MOD_CTRL,'F'}, {KEY_MOD_ALT,'F'} },  // Fn
@@ -161,6 +175,7 @@ const RemoteLayout all_layouts[] PROGMEM = {
     { layout_alternativ2, layout_alternativ2_name, 0 },
     { layout_mouse1, layout_mouse1_name, 0 },
     { layout_mouse2, layout_mouse2_name, 0 },
+    { layout_special, layout_special_name, 0 },
     { layout_test, layout_test_name, LAYOUT_HIDDEN },
 };
 const uint8_t NUM_LAYOUTS = sizeof(all_layouts) / sizeof(all_layouts[0]);

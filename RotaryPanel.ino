@@ -35,11 +35,14 @@ the sketch uses libraries from
 // Only the layout rows 0..btnEnter are push buttons here. The rows of the
 // joystick directions are driven by the rotary encoders instead.
 #define REMOTE_PUSHBUTTON_COUNT (btnEnter + 1)
+// In mouse mode the right knob is the right mouse button, the left knob the
+// left one.
+#define REMOTE_STF_MOUSE_RIGHT
 #include <SteFlyRemoteCore.h>
 
 const char* Device  = "Rotary Panel (SteFly)";
 const char* Date    = __DATE__;
-const char* Version = "v4.3.0";
+const char* Version = "v4.3.1";
 
 // The name of the sketch, written out instead of taken from __FILE__:
 // __FILE__ holds the whole build path, and taking the name from it only
@@ -190,6 +193,29 @@ void encoderMouseMove(uint8_t c, long counts) {
 }
 
 // ----------------------------------------------------------------------------
+// Mouse move of a knob turned while pressed, with MOUSE-UP etc. in the
+// layout: the direction comes from that code, the distance per count from
+// the row's mouse distance (the layout's mouse step), like in mouse mode.
+void encoderPressedMouse(uint8_t c, long counts) {
+  const EncoderChannel &ch = encoder_channel[c];
+  uint8_t row = counts > 0 ? ch.rowPlus : ch.rowMinus;
+  long n = counts > 0 ? counts : -counts;
+  const sKey &m = btn_design[row].JoyMouse;
+  int8_t step = max(abs((int8_t)m.ext), abs((int8_t)m.key));
+  if (step == 0)
+    step = 4;
+  int8_t dx = 0, dy = 0;
+  switch (btn_design[row].JoyPressed.key) {
+    case MOUSE_MOVE_UP:    dy = -step; break;
+    case MOUSE_MOVE_DOWN:  dy =  step; break;
+    case MOUSE_MOVE_LEFT:  dx = -step; break;
+    case MOUSE_MOVE_RIGHT: dx =  step; break;
+  }
+  Mouse.move(remoteMouseDistance((uint8_t)dx, n, 1),
+             remoteMouseDistance((uint8_t)dy, n, 1));
+}
+
+// ----------------------------------------------------------------------------
 // Called by coreLoop() in every pass once the start delay has elapsed.
 void remoteDeviceUpdate() {
   for (uint8_t c = 0; c < encoder_count; c++) {
@@ -212,6 +238,9 @@ void remoteDeviceUpdate() {
     // directions while Enter is pressed.
     // The first pressed step needs encoder_pressed_counts, so that the
     // counts a press itself causes do not yet count as a turn.
+    // A mouse move as the key of a pressed turn (MOUSE-UP etc.) moves the
+    // mouse instead and starts the mouse mode of a pressed turn, which
+    // lasts until a knob is turned without being pressed (see RemoteCore.h).
     if (button[ch.rowPush].isPressed()) {
       if (!encoder_held[c]) {
         encoder_held[c] = true;
@@ -219,10 +248,21 @@ void remoteDeviceUpdate() {
       }
       long diff = position - encoder_position[c];
       long need = encoder_pressed_turn[c] ? encoder_counts_per_step : encoder_pressed_counts;
-      if (mouse_active) {
+      uint8_t row = diff > 0 ? ch.rowPlus : ch.rowMinus;
+      if (diff != 0 && isMouseMove(btn_design[row].JoyPressed)) {
+        // A mouse move: the first step starts the mouse mode of a pressed
+        // turn (and uses up the press), then every count moves the mouse.
+        if (!encoder_pressed_turn[c]) {
+          if (diff < need && diff > -need)
+            continue;
+          encoder_pressed_turn[c] = true;
+          sendPressedTurn(row, ch.rowPush);
+        }
+        encoder_position[c] = position;
+        encoderPressedMouse(c, diff);
+      } else if (mouse_active) {
         encoder_position[c] = position;
       } else if (diff >= need || diff <= -need) {
-        uint8_t row = diff > 0 ? ch.rowPlus : ch.rowMinus;
         encoder_position[c] += diff > 0 ? need : -need;
         encoder_pressed_turn[c] = true;
         if (!sendPressedTurn(row, ch.rowPush))
@@ -235,6 +275,17 @@ void remoteDeviceUpdate() {
       // or the counts of a press without a pressed turn
       encoder_held[c] = false;
       encoder_position[c] = position;
+      continue;
+    }
+    if (mouse_auto) {
+      // The first turn of a knob that is not pressed ends the mouse mode of
+      // a pressed turn.  It sends nothing, so that the turn that ends the
+      // mode does not also move the focus; the next step is an arrow key.
+      long diff = position - encoder_position[c];
+      if (diff >= encoder_counts_per_step || diff <= -encoder_counts_per_step) {
+        encoder_position[c] = position;
+        leaveAutoMouse();
+      }
       continue;
     }
     if (mouse_active) {

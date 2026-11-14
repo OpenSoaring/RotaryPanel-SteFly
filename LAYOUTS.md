@@ -6,6 +6,32 @@ A layout is selected in OpenSoar (device dialog) or with `$PSRCS,S,Layout,N`. Wh
 
 '+' is a turn clockwise, '-' anticlockwise. Turning a knob while it is pressed sends the key under 'pressed'; that press then sends no click and no long press (no reset either). A pressed turn without a key is ignored.
 
+### Mouse by pressed turns
+
+A layout with MOUSE-UP, MOUSE-DOWN, MOUSE-LEFT or MOUSE-RIGHT under
+'pressed' moves the mouse when a knob is turned while it is pressed, so
+that the panel works as keys and as a mouse without a mode key:
+
+1. Press a knob and turn it: the mouse moves in the direction the table
+   names (e.g. left knob up and down, right knob left and right). The
+   first step needs a little more turning than the others, so that the
+   press alone does not move the mouse. The panel switches to mouse mode
+   and reports `Mouse`.
+2. Release the knob: nothing is sent, and the panel stays in mouse mode.
+   Now a click of the left knob is a click of the left mouse button and a
+   click of the right knob one of the right mouse button. Pressing and
+   turning again moves the mouse further.
+3. Turn a knob without pressing it, or press Fn, M or X: the panel leaves
+   mouse mode and reports `Arrow`. That turn sends nothing, so it does not
+   also move the focus; the next step is an arrow key again. A key of Fn,
+   M or X is sent after leaving mouse mode, except the MOUSE key, which
+   only leaves it.
+
+The long press of the left knob still resets the panel, unless the knob
+was turned while held. In the mouse mode of the MOUSE key (Fn) the knobs
+move the mouse without being pressed, and that mode only ends with the
+MOUSE key.
+
 | Nr | Name | Purpose | Requires |
 |---:|---|---|---|
 | 0 | Basic1.2 | Wie der Sketch RotaryModule 1.2 | jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N |
@@ -17,7 +43,8 @@ A layout is selected in OpenSoar (device dialog) or with `$PSRCS,S,Layout,N`. Wh
 | 6 | Alt2 | Alternative Belegung 2 (CTRL) | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
 | 7 | Mouse1 | Wie Alt1, mit Maus | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
 | 8 | Mouse2 | Wie Alt2, mit Maus | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
-| 9 | Test (hidden) | Messbelegung fuer das Klickverhalten | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
+| 9 | Special | Wie Standard; gedrueckt drehen bewegt die Maus | jede App; Firmware ab 4.3.1; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N |
+| 10 | Test (hidden) | Messbelegung fuer das Klickverhalten | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
 
 ## 0 Basic1.2
 
@@ -222,7 +249,32 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 Mouse step: 4
 
-## 9 Test
+## 9 Special
+
+Wie Standard; gedrueckt drehen bewegt die Maus
+
+Alle Tasten wie Standard. Knopf gedrueckt drehen bewegt die Maus (links hoch/runter, rechts links/rechts) und schaltet in den Maus-Modus. Nach dem Loslassen bleibt der Maus-Modus: Klick links = linke Maustaste, Klick rechts = rechte Maustaste; erneut gedrueckt drehen bewegt die Maus weiter. Drehen ohne Druecken oder eine der Tasten Fn, M, X beendet den Maus-Modus; diese Drehung sendet nichts, erst die naechste Raste ist wieder ein Pfeil. Lang links bleibt Reset, ausser der Knopf wurde dabei gedreht.
+
+Requires: jede App; Firmware ab 4.3.1; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N
+
+| Key | Click | Long | Double |
+|---|---|---|---|
+| Left knob (Enter) | RETURN | RESET | - |
+| Fn | w | e | b |
+| M | F1 | m | d |
+| X | ESC | x | f |
+| Right knob (STF) | RETURN | t | - |
+
+| Knob | turn + | turn - | pressed + | pressed - |
+|---|---|---|---|---|
+| Left knob | UP | DOWN | MOUSE-UP | MOUSE-DOWN |
+| Right knob | RIGHT | LEFT | MOUSE-RIGHT | MOUSE-LEFT |
+
+A pressed turn moves the mouse (MOUSE-UP etc.), see "Mouse by pressed turns" above.
+
+Mouse step: 4
+
+## 10 Test
 
 Hidden: not in the list the device reports, selectable by its number only.
 

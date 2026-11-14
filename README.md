@@ -49,7 +49,11 @@ All rows can be changed with the layout commands of the core, e.g.
 5..8, slot 0 is the key of one encoder step, slot 1 the X (ext) and Y (key)
 distance of a mouse step and slot 2 the key of a step turned while the knob
 is pressed. A pressed turn uses up the press (no click, no reset); without
-a key for it the turns of a pressed knob are ignored.
+a key for it the turns of a pressed knob are ignored. With a mouse move
+(MOUSE-UP etc., layout Special) a pressed turn moves the mouse and keeps the
+panel in mouse mode until a knob is turned without being pressed or Fn, M
+or X is pressed; see LAYOUTS.md. In any mouse mode the left knob is the
+left and the right knob the right mouse button.
 
 ## Building
 
