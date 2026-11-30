@@ -36,6 +36,21 @@ turned sends neither a click nor its long key. In the mouse mode of the MOUSE ke
 move the mouse without being pressed, and that mode only ends with the
 MOUSE key.
 
+### Power menu (Android)
+
+POWER-MENU holds the power key of the keyboard for about one second, as a
+long press on the power button of a phone or tablet. Android then shows its
+menu for switching off and restarting, so that the device can be shut down
+from the panel without reaching for it. Some devices open the assistant on a
+long press of the power button instead; there the setting of the power
+button has to be changed on the device. The key is meant for Android only:
+a desktop computer may suspend or shut down on it at once.
+
+Switching Android off from this menu stops the running apps without asking
+them. OpenSoar keeps its settings and its flight log up to the last fix,
+but an IGC file whose logger is still running stays unsigned, so stop the
+logger or quit OpenSoar first while a flight is being recorded.
+
 | Nr | Name | Purpose | Requires |
 |---:|---|---|---|
 | 0 | Basic1.2 | Wie der Sketch RotaryModule 1.2, Drehrichtung wie V4 | jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N |
@@ -48,7 +63,9 @@ MOUSE key.
 | 7 | Mouse1 | Wie Alt1, mit Maus | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
 | 8 | Mouse2 | Wie Alt2, mit Maus | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
 | 9 | Special | Wie Standard; gedrueckt drehen bewegt die Maus | jede App; Firmware ab 4.3.1; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N |
-| 10 | Test (hidden) | Messbelegung fuer das Klickverhalten | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
+| 10 | Android1 | Wie Standard; Klick Fn/M/X = App verbergen / App wechseln / Ausschaltmenue (Android) | OpenSoar ab 7.47.27 unter Android; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3, POWER-MENU ab 4.4.1 |
+| 11 | Android2 | Wie Standard; doppelt Fn/M/X = App verbergen / App wechseln / Ausschaltmenue (Android) | OpenSoar ab 7.47.27 unter Android; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3, POWER-MENU ab 4.4.1 |
+| 12 | Test (hidden) | Messbelegung fuer das Klickverhalten | OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3 |
 
 ## 0 Basic1.2
 
@@ -278,7 +295,53 @@ A pressed turn moves the mouse (MOUSE-UP etc.), see "Mouse by pressed turns" abo
 
 Mouse step: 4
 
-## 10 Test
+## 10 Android1
+
+Wie Standard; Klick Fn/M/X = App verbergen / App wechseln / Ausschaltmenue (Android)
+
+Alle Tasten wie Standard, nur die Klicks von Fn, M und X sind fuer Android belegt: Fn = App verbergen (zum Startbildschirm), M = zur vorigen App, X = Ausschaltmenue (Ausschalten/Neustart). w, F1 (QuickMenu) und ESC (zurueck) gibt es in diesem Layout nicht. X haelt die Power-Taste etwa 1 s: das Menue erscheint nur, wenn am Geraet Power lang das Menue oeffnet und nicht den Assistenten.
+
+Requires: OpenSoar ab 7.47.27 unter Android; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3, POWER-MENU ab 4.4.1
+
+| Key | Click | Long | Double |
+|---|---|---|---|
+| Left knob (Enter) | RETURN | e | - |
+| Fn | APP-HIDE | RESET | b |
+| M | APP-SWITCH | m | d |
+| X | POWER-MENU | x | f |
+| Right knob (STF) | RETURN | t | - |
+
+| Knob | turn + | turn - | pressed + | pressed - |
+|---|---|---|---|---|
+| Left knob | DOWN | UP | SHIFT+DOWN | SHIFT+UP |
+| Right knob | RIGHT | LEFT | SHIFT+RIGHT | SHIFT+LEFT |
+
+Mouse step: 4
+
+## 11 Android2
+
+Wie Standard; doppelt Fn/M/X = App verbergen / App wechseln / Ausschaltmenue (Android)
+
+Alle Tasten wie Standard, nur die Doppelklicks von Fn, M und X sind fuer Android belegt: Fn = App verbergen (zum Startbildschirm), M = zur vorigen App, X = Ausschaltmenue (Ausschalten/Neustart); b, d und f gibt es in diesem Layout nicht. X haelt die Power-Taste etwa 1 s: das Menue erscheint nur, wenn am Geraet Power lang das Menue oeffnet und nicht den Assistenten.
+
+Requires: OpenSoar ab 7.47.27 unter Android; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3, POWER-MENU ab 4.4.1
+
+| Key | Click | Long | Double |
+|---|---|---|---|
+| Left knob (Enter) | RETURN | e | - |
+| Fn | w | RESET | APP-HIDE |
+| M | F1 | m | APP-SWITCH |
+| X | ESC | x | POWER-MENU |
+| Right knob (STF) | RETURN | t | - |
+
+| Knob | turn + | turn - | pressed + | pressed - |
+|---|---|---|---|---|
+| Left knob | DOWN | UP | SHIFT+DOWN | SHIFT+UP |
+| Right knob | RIGHT | LEFT | SHIFT+RIGHT | SHIFT+LEFT |
+
+Mouse step: 4
+
+## 12 Test
 
 Hidden: not in the list the device reports, selectable by its number only.
 

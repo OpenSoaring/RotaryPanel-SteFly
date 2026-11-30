@@ -49,7 +49,7 @@ the sketch uses libraries from
 
 const char* Device  = "Rotary Panel (SteFly)";
 const char* Date    = __DATE__;
-const char* Version = "v4.4.0";
+const char* Version = "v4.4.1";
 
 // The name of the sketch, written out instead of taken from __FILE__:
 // __FILE__ holds the whole build path, and taking the name from it only

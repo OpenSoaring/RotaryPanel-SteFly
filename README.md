@@ -17,6 +17,14 @@ The layouts of the panel (`layouts/layouts.h`) and their description
 `extras/tools/layouts-from-xlsx.py`; they are changed in the table, not in
 the generated files.
 
+The layouts Android1 and Android2 (from v4.4.1) are Standard with the three
+Android functions on Fn, M and X: hide the app (home screen), switch to the
+previous app, and the power menu for switching off and restarting.
+Android1 puts them on the clicks, so that w, F1 and ESC are missing there;
+Android2 puts them on the double clicks instead of b, d and f. The power
+menu needs a device whose power button opens that menu on a long press, see
+"Extended keys" in the README of SteFlyRemoteCore.
+
 ## Controls
 
 The layout rows are those of the Remote Stick:
