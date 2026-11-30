@@ -23,11 +23,24 @@ The layout rows are those of the Remote Stick:
 
 | Row | Control                                   | Layout Basic1.2                 |
 |-----|-------------------------------------------|---------------------------------|
-| 0   | Fn button (pin 14)                        | w                               |
+| 0   | Fn button (pin 14)                        | w, long (2 s): reset            |
 | 1   | M button (pin 16)                         | F1 (QuickMenu)                  |
 | 2   | X button (pin 15)                         | ESC, long: x (quit / shutdown)  |
-| 3   | right knob push (pin 8)                   | Enter, long: t (STF / Vario)    |
-| 4   | left knob push (pin 9)                    | Enter (mouse click in mouse mode), long (2 s): reset |
+| 3   | right knob push (pin 8)                   | Enter, long: t (STF / Vario), right mouse button in mouse mode |
+| 4   | left knob push (pin 9)                    | Enter, left mouse button in mouse mode |
+
+**Reset:** the panel restarts after Fn is held for 2 s, in every layout.
+Up to v4.3 it was the left knob, like the joystick push of the Remote
+Stick; but the knobs are held down to be turned (pressed turn, mouse by
+pressed turns), and a reset there could cut that short. The Remote Stick
+keeps its reset on the joystick push, where it has been for years and
+because not every stick has an Fn button. Held for 5 s, Fn restarts the
+panel even if its program hangs (emergency reset).
+
+**Long press of a knob:** its long key is sent when the knob is released
+after the long press time, and only if it was not turned meanwhile, so
+that holding a knob before turning it never sends its long key. The
+buttons Fn, M and X send their long key as soon as the time has passed.
 | 5/6 | right knob, clockwise / anticlockwise (pins 3/2) | Right / Left             |
 | 7/8 | left knob, anticlockwise / clockwise (pins 1/0)  | Up / Down                |
 
@@ -53,7 +66,7 @@ All rows can be changed with the layout commands of the core, e.g.
 `$PSRCS,S,Layout,N` or `$PSRCK,S,Key,btn,slot,ext,key`; for the encoder rows
 5..8, slot 0 is the key of one encoder step, slot 1 the X (ext) and Y (key)
 distance of a mouse step and slot 2 the key of a step turned while the knob
-is pressed. A pressed turn uses up the press (no click, no reset); without
+is pressed. A pressed turn uses up the press (no click, no long key); without
 a key for it the turns of a pressed knob are ignored. With a mouse move
 (MOUSE-UP etc., layout Special) a pressed turn moves the mouse and keeps the
 panel in mouse mode until a knob is turned without being pressed or Fn, M

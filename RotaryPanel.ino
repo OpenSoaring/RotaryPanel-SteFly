@@ -40,11 +40,16 @@ the sketch uses libraries from
 #define REMOTE_STF_MOUSE_RIGHT
 // The panel has the setting Knobs, see RemoteSettings.h and keyRow().
 #define REMOTE_KNOBS
+// The panel resets with a long press of Fn instead of the left knob, whose
+// pressed turn must not be cut short by a reset, and the long key of a
+// knob is sent on its release, only if it was not turned (RemoteCore.h).
+#define REMOTE_RESET_ROW btnFn
+#define REMOTE_LONG_ON_RELEASE ((1 << btnSTF) | (1 << btnEnter))
 #include <SteFlyRemoteCore.h>
 
 const char* Device  = "Rotary Panel (SteFly)";
 const char* Date    = __DATE__;
-const char* Version = "v4.3.4";
+const char* Version = "v4.4.0";
 
 // The name of the sketch, written out instead of taken from __FILE__:
 // __FILE__ holds the whole build path, and taking the name from it only
@@ -82,8 +87,9 @@ enum {
 
 // Factory wiring of the panel, see RemoteEEprom.h (pin config block).
 // The push buttons of the encoders take the rows of STF and Enter, so that
-// the left knob is Enter (long press resets the panel, mouse click in mouse
-// mode) and the right knob toggles STF/Vario like the STF button of the stick.
+// the left knob is Enter (left mouse button in mouse mode) and the right knob
+// the STF row (right mouse button in mouse mode).  The panel resets with a
+// long press of Fn (see REMOTE_RESET_ROW above).
 // For an encoder, its A pin is stored in the first and its B pin in the second
 // direction row. All four encoder pins are interrupt pins on the Leonardo,
 // which the Encoder library needs for reliable counting.

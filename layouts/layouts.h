@@ -12,11 +12,11 @@
 // built-in function (KEY_MOUSE_SWITCH, ...).
 const char layout_basic12_name[] PROGMEM = "Basic1.2";
 const PROGMEM struct key_struct layout_basic12[btnSize] = {
-/* 0 btnFn    */ { {0,'w'}, {0,0}, {0,0} },  // Fn
+/* 0 btnFn    */ { {0,'w'}, KEY_STICK_RESET, {0,0} },  // Fn
 /* 1 btnMenu  */ { {0,KEY_F1}, {0,0}, {0,0} },  // M
 /* 2 btnX     */ { {0,KEY_ESC}, {0,'x'}, {0,0} },  // X
 /* 3 btnSTF   */ { {0,KEY_RETURN}, {0,'t'}, {0,0} },  // Right knob (STF)
-/* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 4 btnEnter */ { {0,KEY_RETURN}, {0,0}, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {0,0} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {0,0} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {0,0} },  // Left knob anticlockwise
@@ -26,11 +26,11 @@ const PROGMEM struct key_struct layout_basic12[btnSize] = {
 
 const char layout_basic21_name[] PROGMEM = "Basic2.1";
 const PROGMEM struct key_struct layout_basic21[btnSize] = {
-/* 0 btnFn    */ { KEY_MOUSE_SWITCH, {0,0}, {0,0} },  // Fn
+/* 0 btnFn    */ { KEY_MOUSE_SWITCH, KEY_STICK_RESET, {0,0} },  // Fn
 /* 1 btnMenu  */ { {0,KEY_F1}, {0,'m'}, {0,0} },  // M
 /* 2 btnX     */ { {0,KEY_ESC}, {0,'x'}, {0,0} },  // X
 /* 3 btnSTF   */ { {0,KEY_RETURN}, {0,'t'}, {0,0} },  // Right knob (STF)
-/* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 4 btnEnter */ { {0,KEY_RETURN}, {0,0}, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {0,0} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {0,0} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {0,0} },  // Left knob anticlockwise
@@ -40,11 +40,11 @@ const PROGMEM struct key_struct layout_basic21[btnSize] = {
 
 const char layout_basic41_name[] PROGMEM = "Basic4.1";
 const PROGMEM struct key_struct layout_basic41[btnSize] = {
-/* 0 btnFn    */ { {0,'w'}, {0,'e'}, {0,0} },  // Fn
+/* 0 btnFn    */ { {0,'w'}, KEY_STICK_RESET, {0,0} },  // Fn
 /* 1 btnMenu  */ { {0,KEY_F1}, {0,'m'}, {0,0} },  // M
 /* 2 btnX     */ { {0,KEY_ESC}, {0,'x'}, {0,0} },  // X
 /* 3 btnSTF   */ { {0,KEY_RETURN}, {0,'t'}, {0,0} },  // Right knob (STF)
-/* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 4 btnEnter */ { {0,KEY_RETURN}, {0,'e'}, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
@@ -54,11 +54,11 @@ const PROGMEM struct key_struct layout_basic41[btnSize] = {
 
 const char layout_standard_name[] PROGMEM = "Standard";
 const PROGMEM struct key_struct layout_standard[btnSize] = {
-/* 0 btnFn    */ { {0,'w'}, {0,'e'}, {0,'b'} },  // Fn
+/* 0 btnFn    */ { {0,'w'}, KEY_STICK_RESET, {0,'b'} },  // Fn
 /* 1 btnMenu  */ { {0,KEY_F1}, {0,'m'}, {0,'d'} },  // M
 /* 2 btnX     */ { {0,KEY_ESC}, {0,'x'}, {0,'f'} },  // X
 /* 3 btnSTF   */ { {0,KEY_RETURN}, {0,'t'}, {0,0} },  // Right knob (STF)
-/* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 4 btnEnter */ { {0,KEY_RETURN}, {0,'e'}, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
@@ -68,11 +68,11 @@ const PROGMEM struct key_struct layout_standard[btnSize] = {
 
 const char layout_advanced_name[] PROGMEM = "Advanced";
 const PROGMEM struct key_struct layout_advanced[btnSize] = {
-/* 0 btnFn    */ { {0,'w'}, {0,'e'}, {0,'b'} },  // Fn
+/* 0 btnFn    */ { {0,'w'}, KEY_STICK_RESET, {0,'b'} },  // Fn
 /* 1 btnMenu  */ { {0,KEY_F1}, {0,'m'}, {0,'d'} },  // M
 /* 2 btnX     */ { {0,KEY_ESC}, {0,'x'}, {0,'f'} },  // X
 /* 3 btnSTF   */ { {0,KEY_RETURN}, {0,'t'}, {0,'i'} },  // Right knob (STF)
-/* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,'g'} },  // Left knob (Enter)
+/* 4 btnEnter */ { {0,KEY_RETURN}, {0,'e'}, {0,'g'} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
@@ -82,11 +82,11 @@ const PROGMEM struct key_struct layout_advanced[btnSize] = {
 
 const char layout_alternativ1_name[] PROGMEM = "Alt1";
 const PROGMEM struct key_struct layout_alternativ1[btnSize] = {
-/* 0 btnFn    */ { {KEY_MOD_ALT,'w'}, {KEY_MOD_ALT,'e'}, {0,0} },  // Fn
+/* 0 btnFn    */ { {KEY_MOD_ALT,'w'}, KEY_STICK_RESET, {0,0} },  // Fn
 /* 1 btnMenu  */ { {KEY_MOD_ALT,'O'}, {KEY_MOD_ALT,'m'}, {0,0} },  // M
 /* 2 btnX     */ { {KEY_MOD_ALT,KEY_F11}, {KEY_MOD_ALT,'x'}, {0,0} },  // X
 /* 3 btnSTF   */ { {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_RETURN}, {KEY_MOD_ALT,'t'}, {0,0} },  // Right knob (STF)
-/* 4 btnEnter */ { {KEY_MOD_ALT,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 4 btnEnter */ { {KEY_MOD_ALT,KEY_RETURN}, {KEY_MOD_ALT,'e'}, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {KEY_MOD_ALT,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {KEY_MOD_ALT,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {KEY_MOD_ALT,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
@@ -96,11 +96,11 @@ const PROGMEM struct key_struct layout_alternativ1[btnSize] = {
 
 const char layout_alternativ2_name[] PROGMEM = "Alt2";
 const PROGMEM struct key_struct layout_alternativ2[btnSize] = {
-/* 0 btnFn    */ { {KEY_MOD_CTRL,'w'}, {KEY_MOD_CTRL,'e'}, KEY_APP_SWITCH },  // Fn
+/* 0 btnFn    */ { {KEY_MOD_CTRL,'w'}, KEY_STICK_RESET, KEY_APP_SWITCH },  // Fn
 /* 1 btnMenu  */ { {KEY_MOD_CTRL,'O'}, {KEY_MOD_CTRL,'m'}, KEY_APP_HIDE },  // M
 /* 2 btnX     */ { {KEY_MOD_CTRL,KEY_F11}, {KEY_MOD_CTRL,'x'}, {0,0} },  // X
 /* 3 btnSTF   */ { {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_RETURN}, {KEY_MOD_CTRL,'t'}, {0,0} },  // Right knob (STF)
-/* 4 btnEnter */ { {KEY_MOD_CTRL,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 4 btnEnter */ { {KEY_MOD_CTRL,KEY_RETURN}, {KEY_MOD_CTRL,'e'}, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {KEY_MOD_CTRL,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {KEY_MOD_CTRL,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {KEY_MOD_CTRL,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
@@ -110,11 +110,11 @@ const PROGMEM struct key_struct layout_alternativ2[btnSize] = {
 
 const char layout_mouse1_name[] PROGMEM = "Mouse1";
 const PROGMEM struct key_struct layout_mouse1[btnSize] = {
-/* 0 btnFn    */ { KEY_MOUSE_SWITCH, {KEY_MOD_ALT,'e'}, {0,0} },  // Fn
+/* 0 btnFn    */ { KEY_MOUSE_SWITCH, KEY_STICK_RESET, {0,0} },  // Fn
 /* 1 btnMenu  */ { {KEY_MOD_ALT,'O'}, {KEY_MOD_ALT,'m'}, {0,0} },  // M
 /* 2 btnX     */ { {KEY_MOD_ALT,KEY_F11}, {KEY_MOD_ALT,'x'}, {0,0} },  // X
 /* 3 btnSTF   */ { {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_RETURN}, {KEY_MOD_ALT,'t'}, {0,0} },  // Right knob (STF)
-/* 4 btnEnter */ { {KEY_MOD_ALT,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 4 btnEnter */ { {KEY_MOD_ALT,KEY_RETURN}, {KEY_MOD_ALT,'e'}, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {KEY_MOD_ALT,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {KEY_MOD_ALT,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {KEY_MOD_ALT,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_ALT | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
@@ -124,11 +124,11 @@ const PROGMEM struct key_struct layout_mouse1[btnSize] = {
 
 const char layout_mouse2_name[] PROGMEM = "Mouse2";
 const PROGMEM struct key_struct layout_mouse2[btnSize] = {
-/* 0 btnFn    */ { KEY_MOUSE_SWITCH, {KEY_MOD_CTRL,'e'}, KEY_APP_SWITCH },  // Fn
+/* 0 btnFn    */ { KEY_MOUSE_SWITCH, KEY_STICK_RESET, KEY_APP_SWITCH },  // Fn
 /* 1 btnMenu  */ { {KEY_MOD_CTRL,'O'}, {KEY_MOD_CTRL,'m'}, KEY_APP_HIDE },  // M
 /* 2 btnX     */ { {KEY_MOD_CTRL,KEY_F11}, {KEY_MOD_CTRL,'x'}, {0,0} },  // X
 /* 3 btnSTF   */ { {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_RETURN}, {KEY_MOD_CTRL,'t'}, {0,0} },  // Right knob (STF)
-/* 4 btnEnter */ { {KEY_MOD_CTRL,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 4 btnEnter */ { {KEY_MOD_CTRL,KEY_RETURN}, {KEY_MOD_CTRL,'e'}, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {KEY_MOD_CTRL,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {KEY_MOD_CTRL,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {KEY_MOD_CTRL,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_CTRL | KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise
@@ -138,11 +138,11 @@ const PROGMEM struct key_struct layout_mouse2[btnSize] = {
 
 const char layout_special_name[] PROGMEM = "Special";
 const PROGMEM struct key_struct layout_special[btnSize] = {
-/* 0 btnFn    */ { {0,'w'}, {0,'e'}, {0,'b'} },  // Fn
+/* 0 btnFn    */ { {0,'w'}, KEY_STICK_RESET, {0,'b'} },  // Fn
 /* 1 btnMenu  */ { {0,KEY_F1}, {0,'m'}, {0,'d'} },  // M
 /* 2 btnX     */ { {0,KEY_ESC}, {0,'x'}, {0,'f'} },  // X
 /* 3 btnSTF   */ { {0,KEY_RETURN}, {0,'t'}, {0,0} },  // Right knob (STF)
-/* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {0,0} },  // Left knob (Enter)
+/* 4 btnEnter */ { {0,KEY_RETURN}, {0,'e'}, {0,0} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, KEY_MOUSE_RIGHT },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, KEY_MOUSE_LEFT },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, KEY_MOUSE_UP },  // Left knob anticlockwise
@@ -152,11 +152,11 @@ const PROGMEM struct key_struct layout_special[btnSize] = {
 
 const char layout_test_name[] PROGMEM = "Test";
 const PROGMEM struct key_struct layout_test[btnSize] = {
-/* 0 btnFn    */ { {0,'F'}, {KEY_MOD_CTRL,'F'}, {KEY_MOD_ALT,'F'} },  // Fn
+/* 0 btnFn    */ { {0,'F'}, KEY_STICK_RESET, {KEY_MOD_ALT,'F'} },  // Fn
 /* 1 btnMenu  */ { {0,'M'}, {KEY_MOD_CTRL,'M'}, {KEY_MOD_ALT,'M'} },  // M
 /* 2 btnX     */ { {0,'X'}, {KEY_MOD_CTRL,'X'}, {KEY_MOD_ALT,'X'} },  // X
 /* 3 btnSTF   */ { {0,'R'}, {KEY_MOD_CTRL,'R'}, {KEY_MOD_ALT,'R'} },  // Right knob (STF)
-/* 4 btnEnter */ { {0,KEY_RETURN}, KEY_STICK_RESET, {KEY_MOD_ALT,KEY_RETURN} },  // Left knob (Enter)
+/* 4 btnEnter */ { {0,KEY_RETURN}, {KEY_MOD_CTRL,KEY_RETURN}, {KEY_MOD_ALT,KEY_RETURN} },  // Left knob (Enter)
 /* 5 joyUp    */ { {0,KEY_RIGHT_ARROW}, {4,0}, {KEY_MOD_SHIFT,KEY_RIGHT_ARROW} },  // Right knob clockwise
 /* 6 joyDown  */ { {0,KEY_LEFT_ARROW}, {(uint8_t)-4,0}, {KEY_MOD_SHIFT,KEY_LEFT_ARROW} },  // Right knob anticlockwise
 /* 7 joyLeft  */ { {0,KEY_UP_ARROW}, {0,(uint8_t)-4}, {KEY_MOD_SHIFT,KEY_UP_ARROW} },  // Left knob anticlockwise

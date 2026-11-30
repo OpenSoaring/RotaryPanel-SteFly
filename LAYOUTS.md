@@ -6,7 +6,9 @@ A layout is selected in OpenSoar (device dialog) or with `$PSRCS,S,Layout,N`. Wh
 
 All layouts turn the knobs the same way: the left knob clockwise down, the right knob clockwise right (setting Knobs 0). Earlier panel software did it differently; why this way, the setting Knobs for the other variants and how to change it further for yourself is described in README.md, "Turning direction of the knobs".
 
-'+' is a turn clockwise, '-' anticlockwise. Turning a knob while it is pressed sends the key under 'pressed'; that press then sends no click and no long press (no reset either). A pressed turn without a key is ignored.
+The panel restarts when Fn is held for 2 s (RESET under Fn long), in every layout; the Remote Stick keeps its reset on the joystick push. The long key of a knob is sent when the knob is released after the long press time, and only if it was not turned meanwhile.
+
+'+' is a turn clockwise, '-' anticlockwise. Turning a knob while it is pressed sends the key under 'pressed'; that press then sends no click and no long key. A pressed turn without a key is ignored.
 
 ### Mouse by pressed turns
 
@@ -29,8 +31,8 @@ that the panel works as keys and as a mouse without a mode key:
    M or X is sent after leaving mouse mode, except the MOUSE key, which
    only leaves it.
 
-The long press of the left knob still resets the panel, unless the knob
-was turned while held. In the mouse mode of the MOUSE key (Fn) the knobs
+The long press of Fn resets the panel as always; a knob held down and
+turned sends neither a click nor its long key. In the mouse mode of the MOUSE key (Fn) the knobs
 move the mouse without being pressed, and that mode only ends with the
 MOUSE key.
 
@@ -58,8 +60,8 @@ Requires: jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | RETURN | RESET | - |
-| Fn | w | - | - |
+| Left knob (Enter) | RETURN | - | - |
+| Fn | w | RESET | - |
 | M | F1 | - | - |
 | X | ESC | x | - |
 | Right knob (STF) | RETURN | t | - |
@@ -81,8 +83,8 @@ Requires: jede App; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | RETURN | RESET | - |
-| Fn | MOUSE | - | - |
+| Left knob (Enter) | RETURN | - | - |
+| Fn | MOUSE | RESET | - |
 | M | F1 | m | - |
 | X | ESC | x | - |
 | Right knob (STF) | RETURN | t | - |
@@ -104,8 +106,8 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | RETURN | RESET | - |
-| Fn | w | e | - |
+| Left knob (Enter) | RETURN | e | - |
+| Fn | w | RESET | - |
 | M | F1 | m | - |
 | X | ESC | x | - |
 | Right knob (STF) | RETURN | t | - |
@@ -125,8 +127,8 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | RETURN | RESET | - |
-| Fn | w | e | b |
+| Left knob (Enter) | RETURN | e | - |
+| Fn | w | RESET | b |
 | M | F1 | m | d |
 | X | ESC | x | f |
 | Right knob (STF) | RETURN | t | - |
@@ -146,8 +148,8 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | RETURN | RESET | g |
-| Fn | w | e | b |
+| Left knob (Enter) | RETURN | e | g |
+| Fn | w | RESET | b |
 | M | F1 | m | d |
 | X | ESC | x | f |
 | Right knob (STF) | RETURN | t | i |
@@ -169,8 +171,8 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | ALT+RETURN | RESET | - |
-| Fn | ALT+w | ALT+e | - |
+| Left knob (Enter) | ALT+RETURN | ALT+e | - |
+| Fn | ALT+w | RESET | - |
 | M | ALT+O | ALT+m | - |
 | X | ALT+F11 | ALT+x | - |
 | Right knob (STF) | ALT+SHIFT+RETURN | ALT+t | - |
@@ -192,8 +194,8 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | CTRL+RETURN | RESET | - |
-| Fn | CTRL+w | CTRL+e | APP-SWITCH |
+| Left knob (Enter) | CTRL+RETURN | CTRL+e | - |
+| Fn | CTRL+w | RESET | APP-SWITCH |
 | M | CTRL+O | CTRL+m | APP-HIDE |
 | X | CTRL+F11 | CTRL+x | - |
 | Right knob (STF) | CTRL+SHIFT+RETURN | CTRL+t | - |
@@ -215,8 +217,8 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | ALT+RETURN | RESET | - |
-| Fn | MOUSE | ALT+e | - |
+| Left knob (Enter) | ALT+RETURN | ALT+e | - |
+| Fn | MOUSE | RESET | - |
 | M | ALT+O | ALT+m | - |
 | X | ALT+F11 | ALT+x | - |
 | Right knob (STF) | ALT+SHIFT+RETURN | ALT+t | - |
@@ -238,8 +240,8 @@ Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen)
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | CTRL+RETURN | RESET | - |
-| Fn | MOUSE | CTRL+e | APP-SWITCH |
+| Left knob (Enter) | CTRL+RETURN | CTRL+e | - |
+| Fn | MOUSE | RESET | APP-SWITCH |
 | M | CTRL+O | CTRL+m | APP-HIDE |
 | X | CTRL+F11 | CTRL+x | - |
 | Right knob (STF) | CTRL+SHIFT+RETURN | CTRL+t | - |
@@ -255,14 +257,14 @@ Mouse step: 4
 
 Wie Standard; gedrueckt drehen bewegt die Maus
 
-Alle Tasten wie Standard. Knopf gedrueckt drehen bewegt die Maus (links im Uhrzeigersinn runter, rechts im Uhrzeigersinn rechts) und schaltet in den Maus-Modus. Nach dem Loslassen bleibt der Maus-Modus: Klick links = linke Maustaste, Klick rechts = rechte Maustaste; erneut gedrueckt drehen bewegt die Maus weiter. Drehen ohne Druecken oder eine der Tasten Fn, M, X beendet den Maus-Modus; diese Drehung sendet nichts, erst die naechste Raste ist wieder ein Pfeil. Lang links bleibt Reset, ausser der Knopf wurde dabei gedreht.
+Alle Tasten wie Standard. Knopf gedrueckt drehen bewegt die Maus (links im Uhrzeigersinn runter, rechts im Uhrzeigersinn rechts) und schaltet in den Maus-Modus. Nach dem Loslassen bleibt der Maus-Modus: Klick links = linke Maustaste, Klick rechts = rechte Maustaste; erneut gedrueckt drehen bewegt die Maus weiter. Drehen ohne Druecken oder eine der Tasten Fn, M, X beendet den Maus-Modus; diese Drehung sendet nichts, erst die naechste Raste ist wieder ein Pfeil. Fn lang (2 s) ist der Reset; ein gedrueckt gedrehter Knopf sendet weder Klick noch Lang-Taste.
 
 Requires: jede App; Firmware ab 4.3.1; Layout waehlen nur in OpenSoar (Geraete-Dialog), sonst per $PSRCS,S,Layout,N
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | RETURN | RESET | - |
-| Fn | w | e | b |
+| Left knob (Enter) | RETURN | e | - |
+| Fn | w | RESET | b |
 | M | F1 | m | d |
 | X | ESC | x | f |
 | Right knob (STF) | RETURN | t | - |
@@ -282,14 +284,14 @@ Hidden: not in the list the device reports, selectable by its number only.
 
 Messbelegung fuer das Klickverhalten
 
-Jeder Platz sendet seinen eigenen Code: Klick = Buchstabe der Taste, lang = CTRL+Buchstabe, doppelt = ALT+Buchstabe (Enter: RETURN / Reset / ALT+RETURN); fuer Test-Dialog und Testversionen.
+Jeder Platz sendet seinen eigenen Code: Klick = Buchstabe der Taste, lang = CTRL+Buchstabe, doppelt = ALT+Buchstabe (linker Knopf: RETURN / CTRL+RETURN / ALT+RETURN; Fn lang = Reset); fuer Test-Dialog und Testversionen.
 
 Requires: OpenSoar ab 7.47.27; XCSoar noch nicht (Zusatztasten fehlen, PR offen); Firmware ab 4.3
 
 | Key | Click | Long | Double |
 |---|---|---|---|
-| Left knob (Enter) | RETURN | RESET | ALT+RETURN |
-| Fn | F | CTRL+F | ALT+F |
+| Left knob (Enter) | RETURN | CTRL+RETURN | ALT+RETURN |
+| Fn | F | RESET | ALT+F |
 | M | M | CTRL+M | ALT+M |
 | X | X | CTRL+X | ALT+X |
 | Right knob (STF) | R | CTRL+R | ALT+R |
