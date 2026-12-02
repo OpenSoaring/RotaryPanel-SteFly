@@ -17,6 +17,10 @@ The layouts of the panel (`layouts/layouts.h`) and their description
 `extras/tools/layouts-from-xlsx.py`; they are changed in the table, not in
 the generated files.
 
+How to operate, connect, set up and update the panel is described for
+users in **[doc/UserGuide.md](doc/UserGuide.md)** (Deutsch:
+**[doc/Benutzerhandbuch.md](doc/Benutzerhandbuch.md)**).
+
 The layouts Android1 and Android2 (from v4.4.1) are Standard with the three
 Android functions on Fn, M and X: hide the app (home screen), switch to the
 previous app, and the power menu for switching off and restarting.
