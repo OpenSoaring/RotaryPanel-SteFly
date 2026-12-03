@@ -1,7 +1,6 @@
 # SteFly Rotary Panel – User Guide
 
-For firmware 4.4 and later (current: 4.4.1); differences to 4.3 are noted.
-Deutsche Fassung: [Benutzerhandbuch.md](Benutzerhandbuch.md)
+For firmware 4.4.1. Deutsche Fassung: [Benutzerhandbuch.md](Benutzerhandbuch.md)
 
 The SteFly Rotary Panel is a control unit with two rotary knobs and three
 buttons for OpenSoar or XCSoar. It is connected by USB to the navigation
@@ -57,8 +56,8 @@ not triggered, the panel still restarts after **5 seconds** at the latest
 (emergency reset by a separate timer). For operation this only means: keep
 Fn pressed until the panel restarts, 5 seconds at most.
 
-**Firmware 4.3.x:** there the restart is still a long press (2 s) of the
-**left knob**. From 4.4 on it is on Fn, because the knobs are held down to
+Up to firmware 4.3 the restart was a long press (2 s) of the left knob.
+Since 4.4 it is on Fn, because the knobs are held down to
 be turned and a restart would get in the way. The Remote Stick keeps its
 restart on the joystick.
 
@@ -97,8 +96,8 @@ long Fn is always the restart.
 | 7 | Mouse1 | like Alt1, Fn = mouse mode | mouse mode | ALT+O | ALT+F11 | ALT+t |
 | 8 | Mouse2 | like Alt2, Fn = mouse mode | mouse mode | CTRL+O | CTRL+F11 | CTRL+t |
 | 9 | Special | like Standard, a pressed turn moves the mouse | w, double b | F1, long m, double d | ESC, long x, double f | t |
-| 10 | Android1 | like Standard; click of Fn/M/X for Android (from 4.4.1) | hide app | app switch | power menu | t |
-| 11 | Android2 | like Standard; double click of Fn/M/X for Android (from 4.4.1) | w, double hide app | F1, double app switch | ESC, double power menu | t |
+| 10 | Android1 | like Standard; click of Fn/M/X for Android | hide app | app switch | power menu | t |
+| 11 | Android2 | like Standard; double click of Fn/M/X for Android | w, double hide app | F1, double app switch | ESC, double power menu | t |
 
 Left knob: click Enter, long `e` in the layouts from Basic4.1 on. A pressed
 turn sends SHIFT + arrow from Basic4.1 on (Special: mouse).
@@ -195,7 +194,7 @@ Set under "Manage" of the panel in OpenSoar; they are stored in the panel:
 | DblClick | 100–1000 ms | 250 ms | window for the double click |
 | LongPress | 300–1900 ms | 900 ms | time of a long press (the restart stays at 2 s) |
 | MouseStep | 1–16 | 1 | distance of the mouse pointer per detent |
-| Knobs | 0–7 | 0 | turning direction of the knobs, see below (from firmware 4.3.4) |
+| Knobs | 0–7 | 0 | turning direction of the knobs, see below |
 
 ### Turning direction (Knobs)
 
@@ -220,7 +219,7 @@ serial interface (appendix), e.g. `$PSRCS,S,Knobs,3`.
 ## 5 Updating the firmware
 
 New firmware comes as a package for Windows and for Linux, e.g.
-`SteFly-RotaryPanel-Flash-v4.3.4-Windows.zip`. Updating needs a PC or
+`SteFly-RotaryPanel-Flash-v4.4.1-Windows.zip`. Updating needs a PC or
 laptop; it cannot be done from the navigation device (OpenVario, SteFly
 NAV, Android). Take the panel out or connect it to the PC with a long USB
 cable.
@@ -268,7 +267,7 @@ case.
 
 | Observation | What to do |
 |---|---|
-| The keys no longer respond | Hold Fn for 2 s (5 s at most): the panel restarts (firmware 4.3.x: hold the left knob). |
+| The keys no longer respond | Hold Fn for 2 s (5 s at most): the panel restarts (up to firmware 4.3: hold the left knob). |
 | A knob turns "the wrong way" | Adjust the setting Knobs (section 4). |
 | A pressed turn only moves the selection like a normal turn | OpenSoar before 7.47.27 and XCSoar do not tell SHIFT + arrow from the arrow. |
 | STF does not toggle | The panel sends `t` (toggle). Use OpenSoar 7.46.26 or later with its standard event file, or add `t` to your own event file. |

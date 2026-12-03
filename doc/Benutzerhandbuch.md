@@ -1,7 +1,6 @@
 # SteFly Rotary Panel – Benutzerhandbuch
 
-Gilt für die Firmware ab 4.4 (aktuell 4.4.1); Unterschiede zu 4.3 sind
-vermerkt. English version: [UserGuide.md](UserGuide.md)
+Gilt für die Firmware 4.4.1. English version: [UserGuide.md](UserGuide.md)
 
 Das SteFly Rotary Panel ist ein Bedienteil mit zwei Drehknöpfen und drei
 Tasten für OpenSoar oder XCSoar. Es wird per USB an das Navigationsgerät
@@ -59,8 +58,8 @@ Halten trotzdem neu (Not-Reset über einen eigenen Zeitgeber). Für die
 Bedienung heißt das nur: Fn gedrückt halten, bis das Panel neu startet,
 höchstens 5 Sekunden.
 
-**Firmware 4.3.x:** Dort ist der Neustart noch ein langer Druck (2 s) auf
-den **linken Knopf**. Ab 4.4 liegt er auf Fn, weil die Knöpfe zum Drehen
+Bis Firmware 4.3 war der Neustart ein langer Druck (2 s) auf den linken
+Knopf. Seit 4.4 liegt er auf Fn, weil die Knöpfe zum Drehen
 gedrückt gehalten werden und ein Neustart dabei stören würde. Der Remote
 Stick behält seinen Neustart auf dem Joystick.
 
@@ -99,8 +98,8 @@ Drehrichtung), und Fn lang ist immer der Neustart.
 | 7 | Mouse1 | wie Alt1, Fn = Maus-Modus | Maus-Modus | ALT+O | ALT+F11 | ALT+t |
 | 8 | Mouse2 | wie Alt2, Fn = Maus-Modus | Maus-Modus | CTRL+O | CTRL+F11 | CTRL+t |
 | 9 | Special | wie Standard, gedrückt drehen bewegt die Maus | w, doppelt b | F1, lang m, doppelt d | ESC, lang x, doppelt f | t |
-| 10 | Android1 | wie Standard; Klick Fn/M/X für Android (ab 4.4.1) | App verbergen | App-Wechsel | Ausschaltmenü | t |
-| 11 | Android2 | wie Standard; Doppelklick Fn/M/X für Android (ab 4.4.1) | w, doppelt App verbergen | F1, doppelt App-Wechsel | ESC, doppelt Ausschaltmenü | t |
+| 10 | Android1 | wie Standard; Klick Fn/M/X für Android | App verbergen | App-Wechsel | Ausschaltmenü | t |
+| 11 | Android2 | wie Standard; Doppelklick Fn/M/X für Android | w, doppelt App verbergen | F1, doppelt App-Wechsel | ESC, doppelt Ausschaltmenü | t |
 
 Linker Knopf: Klick Enter, in den Layouts ab Basic4.1 lang `e`. Gedrückt
 drehen sendet ab Basic4.1 SHIFT + Pfeil (Special: Maus).
@@ -203,7 +202,7 @@ gespeichert:
 | DblClick | 100–1000 ms | 250 ms | Fenster für den Doppelklick |
 | LongPress | 300–1900 ms | 900 ms | Zeit für einen langen Druck (der Neustart bleibt bei 2 s) |
 | MouseStep | 1–16 | 1 | Weg des Mauszeigers je Raste |
-| Knobs | 0–7 | 0 | Drehrichtung der Knöpfe, siehe unten (ab Firmware 4.3.4) |
+| Knobs | 0–7 | 0 | Drehrichtung der Knöpfe, siehe unten |
 
 ### Drehrichtung (Knobs)
 
@@ -229,7 +228,7 @@ Bis OpenSoar die Einstellung Knobs im Dialog „Verwalten“ anbietet, wird sie
 ## 5 Firmware aktualisieren
 
 Neue Firmware gibt es als Paket für Windows und für Linux, z.B.
-`SteFly-RotaryPanel-Flash-v4.3.4-Windows.zip`. Zum Aktualisieren braucht
+`SteFly-RotaryPanel-Flash-v4.4.1-Windows.zip`. Zum Aktualisieren braucht
 man einen PC oder Laptop; vom Navigationsgerät aus (OpenVario, SteFly NAV,
 Android) geht es nicht. Das Panel wird dazu ausgebaut oder mit einem
 langen USB-Kabel an den PC angeschlossen.
@@ -277,7 +276,7 @@ aktualisieren; in diesem Fall bitte bei SteFly melden.
 
 | Beobachtung | Was tun |
 |---|---|
-| Tasten reagieren nicht mehr | Fn 2 s (höchstens 5 s) halten: das Panel startet neu (Firmware 4.3.x: linken Knopf halten). |
+| Tasten reagieren nicht mehr | Fn 2 s (höchstens 5 s) halten: das Panel startet neu (bis Firmware 4.3: linken Knopf halten). |
 | Ein Knopf dreht „falsch herum“ | Einstellung Knobs anpassen (Abschnitt 4). |
 | Gedrückt drehen bewegt nur die Auswahl wie normales Drehen | OpenSoar vor 7.47.27 und XCSoar unterscheiden SHIFT + Pfeil nicht vom Pfeil. |
 | STF schaltet nicht um | Das Panel sendet `t` (umschalten). OpenSoar ab 7.46.26 mit seiner Standard-Event-Datei verwenden, bzw. eine eigene Event-Datei um `t` ergänzen. |
